@@ -631,6 +631,7 @@ document.querySelectorAll('.shot input').forEach(i=>i.onchange=e=>{
       tech: ["React", "CSS", "JavaScript"],
       github: "https://github.com/aadi-eee/react-forms",
       demo: "https://aadi-eee.github.io/react-forms/#/profile",
+      newest: true,
     },
     {
       id: 24,
@@ -639,6 +640,7 @@ document.querySelectorAll('.shot input').forEach(i=>i.onchange=e=>{
       tech: ["React", "CSS", "JavaScript"],
       github: "https://github.com/aadi-eee/react-forms",
       demo: "https://aadi-eee.github.io/react-forms/#/challenge",
+      newest: true,
     },
     {
       id: 6,
@@ -688,10 +690,13 @@ document.querySelectorAll('.shot input').forEach(i=>i.onchange=e=>{
   const pillStyle = { padding: "8px 18px", border: "2px solid #2a1b1b", borderRadius: 999, background: "#fff", color: "#2a1b1b", cursor: "pointer", font: "inherit" };
   const pillActive = { background: "#6b0f1a", borderColor: "#6b0f1a", color: "#fff" };
 
-  function ProjectCard({ title, description, tech, github, demo }) {
+  function ProjectCard({ title, description, tech, github, demo, newest }) {
     return (
       <div style={cardStyle}>
-        <h3 style={{ margin: "0 0 8px", color: "#6b0f1a", fontWeight: 400, fontSize: 28 }}>{title}</h3>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 8 }}>
+          <h3 style={{ margin: 0, color: "#6b0f1a", fontWeight: 400, fontSize: 28 }}>{title}</h3>
+          {newest && <span style={{ flex: "none", padding: "4px 10px", borderRadius: 999, background: "#fbeaa0", border: "1px solid #2a1b1b", color: "#6b0f1a", fontSize: 12, fontWeight: 700, letterSpacing: 0.5 }}>✦ NEWEST</span>}
+        </div>
         <p style={{ margin: "0 0 12px" }}>{description}</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 14 }}>
           {tech.map((t) => <span key={t} style={tagStyle}>{t}</span>)}
