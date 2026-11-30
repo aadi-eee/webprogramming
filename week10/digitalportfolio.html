@@ -172,6 +172,19 @@ dialog[open]{animation:pop .25s ease-out}
 .contact-label{display:block;font:600 24px/1 'Fraunces',Georgia,serif}
 .contact-detail{display:block;margin-top:7px;font:500 12px/1.35 'DM Mono',monospace;overflow-wrap:anywhere}
 .contact-foot{margin:28px 0 0;font:italic 14px 'Fraunces',Georgia,serif}
+.contact-form-wrap{max-width:680px;margin:34px auto 0;padding:24px;border:1.5px dashed color-mix(in srgb,var(--pink2) 75%,var(--ink));border-radius:22px;background:color-mix(in srgb,var(--blue) 35%,var(--card));text-align:left}
+.contact-form-title{margin:0 0 16px;text-align:center;font:500 26px 'Fraunces',Georgia,serif}
+.contact-form{display:grid;gap:14px}
+.contact-form label{display:grid;gap:6px;font-weight:600}
+.contact-form input,.contact-form textarea{width:100%;padding:11px 13px;border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:12px;background:var(--card);color:var(--ink);font:500 15px/1.5 'Fraunces',Georgia,serif}
+.contact-form textarea{min-height:130px;resize:vertical}
+.contact-form [aria-invalid="true"]{border-color:#a6294c}
+.contact-form-error{margin:0;color:#a6294c;font:500 13px 'DM Mono',monospace}
+.contact-form-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.contact-form-count{margin:0;font:500 12px 'DM Mono',monospace}
+.contact-form-count.warn{color:#a6294c}
+.contact-form-submit{padding:10px 20px;border:1.5px solid var(--ink);border-radius:99px;background:var(--pink);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 18%,transparent);font-weight:600}
+.contact-form-status{margin:0;color:var(--ink);font:italic 14px 'Fraunces',Georgia,serif}
 @media(max-width:700px){#contact{padding:20px 16px 75px}.contact-card{padding:28px 20px;border-radius:26px}.contact-links{grid-template-columns:1fr;max-width:420px;margin:auto}.contact-link,.contact-link:nth-child(2),.contact-link:nth-child(3){min-height:112px;transform:none}.contact-link:hover{transform:translateY(-3px)}}
 /* about page */
 #about{max-width:1100px;margin:0 auto;padding:70px 22px 100px;scroll-margin-top:78px}
@@ -365,6 +378,10 @@ dialog[open]{animation:pop .25s ease-out}
           <span class="contact-icon" aria-hidden="true">✿</span>
           <span><span class="contact-label">My resume</span><span class="contact-detail">A little more about me ↗</span></span>
         </a>
+      </div>
+      <div class="contact-form-wrap">
+        <h3 class="contact-form-title">Or send me a little note ♡</h3>
+        <div id="react-contact-form"></div>
       </div>
     </div>
   </div>
@@ -743,7 +760,69 @@ document.querySelectorAll('.shot input').forEach(i=>i.onchange=e=>{
     );
   }
 
+  function ContactForm({ recipient }) {
+    const [form, setForm] = useState({ name: "", email: "", message: "" });
+    const [errors, setErrors] = useState({});
+    const [ready, setReady] = useState(false);
+    const maxLength = 500;
+
+    function update(event) {
+      const { name, value } = event.target;
+      setForm((current) => ({ ...current, [name]: value }));
+      setErrors((current) => ({ ...current, [name]: "" }));
+      setReady(false);
+    }
+
+    function submit(event) {
+      event.preventDefault();
+      const nextErrors = {};
+      if (!form.name.trim()) nextErrors.name = "Please enter your name.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) nextErrors.email = "Please enter a valid email address.";
+      if (!form.message.trim()) nextErrors.message = "Please write a message.";
+      setErrors(nextErrors);
+      if (Object.keys(nextErrors).length) return;
+
+      const subject = `Portfolio message from ${form.name.trim()}`;
+      const body = `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`;
+      window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setReady(true);
+    }
+
+    return (
+      <form className="contact-form" onSubmit={submit} noValidate>
+        <label htmlFor="contact-name">Your name
+          <input id="contact-name" name="name" value={form.name} onChange={update} placeholder="e.g. Heeseung Lee"
+            autoComplete="name" aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? "contact-name-error" : undefined} />
+          {errors.name && <span className="contact-form-error" id="contact-name-error">{errors.name}</span>}
+        </label>
+        <label htmlFor="contact-sender-email">Your email
+          <input id="contact-sender-email" name="email" type="email" value={form.email} onChange={update} placeholder="e.g. heeseung@example.com"
+            autoComplete="email" aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "contact-email-error" : undefined} />
+          {errors.email && <span className="contact-form-error" id="contact-email-error">{errors.email}</span>}
+        </label>
+        <label htmlFor="contact-message">Your message
+          <textarea id="contact-message" name="message" value={form.message} onChange={update}
+            placeholder="e.g. Hi Aaditi! I’d love to talk about your projects."
+            maxLength={maxLength} aria-invalid={Boolean(errors.message)}
+            aria-describedby={[errors.message && "contact-message-error", "contact-message-count"].filter(Boolean).join(" ") || undefined} />
+          {errors.message && <span className="contact-form-error" id="contact-message-error">{errors.message}</span>}
+        </label>
+        <div className="contact-form-bottom">
+          <p id="contact-message-count" className={`contact-form-count${maxLength - form.message.length < 50 ? " warn" : ""}`}>
+            {form.message.length} / {maxLength}
+          </p>
+          <button className="contact-form-submit" type="submit">Open email app ✉</button>
+        </div>
+        {ready && <p className="contact-form-status" role="status">Your email app should open with your message ready to send.</p>}
+      </form>
+    );
+  }
+
   ReactDOM.createRoot(document.getElementById("react-projects")).render(<Projects />);
+  const portfolioEmail = document.getElementById("contact-email").getAttribute("href").replace(/^mailto:/, "");
+  ReactDOM.createRoot(document.getElementById("react-contact-form")).render(<ContactForm recipient={portfolioEmail} />);
 </script>
 </body>
 </html>
