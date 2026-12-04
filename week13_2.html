@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Week 13_2 · React Router</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4c9e2;--card:#fbf9f1;--ink:#1a1212;--maroon:#6b0f1a;
+  --pink:#f4c9e2;--pink2:#dfcbd2;--butter:#f8ebb5;--blue:#fff8df;--brown:#4a1f1d;--muted:#715b5a;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--ink);font:400 19px/1.55 'Instrument Serif',Georgia,serif;
+  background:var(--bg);
+  padding:28px 20px;
+}
+a{color:var(--maroon)}
+:focus-visible{outline:3px solid var(--pink2);outline-offset:3px}
+.wrap{width:min(1120px,100%);min-height:calc(100vh - 56px);margin:0 auto;padding:28px clamp(22px,5vw,58px) 30px;background:var(--card);box-shadow:0 14px 40px #4a1f1d1a}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.back{font-size:17px;text-decoration:none;border:1px dashed var(--ink);border-radius:999px;padding:6px 14px;background:var(--butter)}
+.kicker{display:inline-block;font-size:14px;letter-spacing:.07em;color:var(--maroon);background:var(--butter);border:1px dashed var(--ink);border-radius:999px;padding:4px 14px}
+h1{font-weight:400;font-size:clamp(42px,7vw,68px);line-height:1.05;margin:14px auto 8px;color:var(--ink);text-align:center}
+h1 em{color:var(--maroon);font:400 1.2em 'Pinyon Script',cursive}
+.lead{max-width:760px;margin:0 auto 30px;color:var(--muted);font-size:20px;line-height:1.6;text-align:center}
+h2{font-size:32px;font-weight:400;margin:44px 0 6px;color:var(--ink)}
+.weight{font-size:14px;background:var(--butter);border:1px dashed var(--ink);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+
+/* task cards */
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.card{background:#fffdf8;border:1px dashed var(--ink);border-radius:14px;padding:22px;box-shadow:0 7px 18px #4a1f1d12}
+.card h3{margin:0 0 4px;font-size:28px;font-weight:400;color:var(--maroon)}
+.card p{margin:0 0 14px}
+.card ul{margin:0 0 16px;padding-left:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;text-decoration:none;font-size:16px;color:var(--card);background:var(--maroon);
+  border:1px solid var(--ink);border-radius:999px;padding:9px 20px;box-shadow:4px 4px 0 var(--butter);transition:transform .15s ease,background .15s ease}
+.btn:hover{background:var(--brown);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--maroon);border:1px dashed var(--ink);box-shadow:none}
+.btn[aria-disabled="true"]{opacity:.5;pointer-events:none;box-shadow:none}
+
+/* exercises */
+.exercise{background:#fffdf8;border:1px dashed var(--ink);border-radius:14px;padding:18px 20px;margin:16px 0}
+.exercise .num{font-size:14px;letter-spacing:.07em;color:var(--maroon)}
+.exercise p{margin:6px 0 10px}
+.example{margin:10px 0;padding:10px 14px;border-left:3px solid var(--maroon);background:var(--butter);border-radius:8px;font-size:.95em}
+.example strong{color:var(--maroon)}
+.demo{margin:12px 0 14px;padding:14px;border:1px dashed var(--ink);border-radius:14px;background:var(--card)}
+.demo-title{display:block;margin-bottom:8px;font-size:14px;letter-spacing:.07em;color:var(--maroon)}
+.demo-nav{display:flex;flex-wrap:wrap;gap:8px}
+.demo-button{border:1px dashed var(--ink);border-radius:999px;padding:7px 13px;background:var(--butter);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.demo-button.primary{background:var(--brown);color:var(--card)}
+.demo-output{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:var(--blue);font:15px/1.5 ui-monospace,Consolas,monospace}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.demo-input{width:100%;border:1px dashed var(--ink);border-radius:8px;padding:7px 9px;background:var(--card);color:var(--ink);font:15px ui-monospace,Consolas,monospace}
+.demo-layout{overflow:hidden;border:1px dashed var(--ink);border-radius:12px}
+.demo-layout nav{display:flex;gap:6px;padding:8px;background:var(--pink)}
+.demo-layout nav button.active{background:var(--brown);color:var(--card)}
+.demo-outlet{min-height:72px;padding:12px 14px;background:var(--card)}
+code{font:.9em ui-monospace,Consolas,monospace;background:var(--pink);padding:1px 6px;border-radius:6px}
+details summary{cursor:pointer;font-weight:600;color:var(--maroon)}
+details[open] summary{margin-bottom:8px}
+.answer{background:var(--blue);border-radius:14px;padding:12px 16px}
+.answer p{margin:0 0 8px}
+pre{margin:8px 0 0;padding:12px 14px;border-radius:12px;background:var(--butter);overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.note{font-size:15px;opacity:.85}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:600px){body{padding:16px 12px}.wrap{min-height:calc(100vh - 32px);padding:20px clamp(16px,4vw,28px) 22px}.top{align-items:flex-start;flex-direction:column}.demo-layout nav{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="back" href="https://aadi-eee.github.io/webprogramming/">← All weeks</a>
+    <a class="btn" href="https://aadi-eee.github.io/react-portfolio/" target="_blank" rel="noopener">Open my portfolio ↗</a>
+  </div>
+
+  <span class="kicker">Week 13_2</span>
+  <h1>React <em>Router</em></h1>
+  <p class="lead">Client-side routing for React single-page apps: routes, links, URL parameters and nested layouts. Here are this week's three tasks.</p>
+
+  <h2>Tasks</h2>
+  <div class="tasks">
+
+    <section class="card" aria-labelledby="t-hw">
+      <h3 id="t-hw">Homework <span class="weight">50%</span></h3>
+      <p>Connect my portfolio to React Router.</p>
+      <ul>
+        <li>React SPA with React Router v6</li>
+        <li>Home, About, Projects and Contact pages</li>
+        <li>Projects data in <code>data.js</code></li>
+        <li>Detail pages at <code>/projects/:id</code></li>
+        <li>Contact form logs to the console</li>
+      </ul>
+      <div class="btns">
+        <a class="btn" href="https://aadi-eee.github.io/react-portfolio/" target="_blank" rel="noopener">Open portfolio ↗</a>
+        <a class="btn ghost" href="https://github.com/aadi-eee/react-portfolio" target="_blank" rel="noopener">See code ↗</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="t-ch">
+      <h3 id="t-ch">Practice challenge <span class="weight">30%</span></h3>
+      <p>Course Catalog App with five routes: <code>/</code>, <code>/courses</code>, <code>/courses/:id</code>, <code>/about</code> and a <code>*</code> 404 page. Bonus: a navbar that highlights the active link.</p>
+      <div class="btns">
+        <a class="btn" id="catalog-live" href="https://aadi-eee.github.io/webprogramming/week13/" target="_blank" rel="noopener">Open app ↗</a>
+        <a class="btn ghost" id="catalog-code" href="https://github.com/aadi-eee/course-catalog" target="_blank" rel="noopener">See code ↗</a>
+      </div>
+      <p class="note" style="margin:12px 0 0">The live Course Catalog app is ready to explore.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t-ex">
+      <h3 id="t-ex">Practice exercises 1–4 <span class="weight">20%</span></h3>
+      <p>Four short questions on <code>Link</code>, <code>useParams</code>, <code>useNavigate</code> and <code>Outlet</code>. My answers are on this page.</p>
+      <div class="btns">
+        <a class="btn" href="#exercises">Jump to exercises ↓</a>
+      </div>
+    </section>
+
+  </div>
+
+  <h2 id="exercises">Practice exercises</h2>
+
+  <article class="exercise">
+    <span class="num">EXERCISE 1</span>
+    <p>What does <code>&lt;Link to="/profile"&gt;</code> do differently from <code>&lt;a href="/profile"&gt;</code> in a React SPA?</p>
+    <p class="example"><strong>Example:</strong> From a project card, <code>&lt;Link to="/projects/3"&gt;View project&lt;/Link&gt;</code> should open project 3 without refreshing the SPA.</p>
+    <div class="demo">
+      <span class="demo-title">Interactive demo</span>
+      <div class="demo-nav">
+        <button class="demo-button primary" type="button" data-demo-link="/projects/3">Link to project 3</button>
+        <button class="demo-button" type="button" data-demo-reset>Reset demo</button>
+      </div>
+      <p class="demo-output" id="link-demo-output">Current demo route: /</p>
+    </div>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><code>&lt;Link&gt;</code> navigates on the client side. It updates the URL and renders the matching route without reloading the page, so React state and the loaded JavaScript are kept.</p>
+        <p>A normal <code>&lt;a href&gt;</code> makes the browser request a whole new page, which reloads the app and resets all state.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="exercise">
+    <span class="num">EXERCISE 2</span>
+    <p>You have a route <code>/products/:productId/reviews/:reviewId</code>. Write the <code>useParams</code> call to read both parameters.</p>
+    <p class="example"><strong>Example:</strong> At <code>/products/laptop/reviews/7</code>, <code>productId</code> is <code>"laptop"</code> and <code>reviewId</code> is <code>"7"</code>.</p>
+    <div class="demo">
+      <span class="demo-title">Interactive demo</span>
+      <div class="demo-grid">
+        <label>Product ID<br><input class="demo-input" id="product-id" value="laptop"></label>
+        <label>Review ID<br><input class="demo-input" id="review-id" value="7"></label>
+      </div>
+      <p class="demo-output" id="params-demo-output">/products/laptop/reviews/7 → productId: "laptop", reviewId: "7"</p>
+    </div>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <pre>const { productId, reviewId } = useParams();</pre>
+        <p style="margin-top:8px">Both values are strings, so convert them with <code>Number()</code> if you need numbers.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="exercise">
+    <span class="num">EXERCISE 3</span>
+    <p>After a form submission succeeds, you want to redirect the user to <code>/success</code> and prevent them from going back to the form with the browser back button. What navigation call do you make?</p>
+    <p class="example"><strong>Example:</strong> A submitted contact form is replaced by the success page, so history does not retain the completed form step.</p>
+    <div class="demo">
+      <span class="demo-title">Interactive demo</span>
+      <form id="navigation-demo">
+        <label>Email<br><input class="demo-input" type="email" value="student@example.com" required></label>
+        <div style="margin-top:10px">
+          <button class="demo-button primary" type="submit">Submit and replace history</button>
+          <button class="demo-button" type="button" id="navigation-reset">Reset demo</button>
+        </div>
+      </form>
+      <p class="demo-output" id="navigation-demo-output">Current demo route: /contact</p>
+    </div>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <pre>const navigate = useNavigate();
+navigate('/success', { replace: true });</pre>
+        <p style="margin-top:8px"><code>replace: true</code> swaps the current history entry instead of adding a new one, so the Back button skips the form.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="exercise">
+    <span class="num">EXERCISE 4</span>
+    <p>What is the purpose of the <code>&lt;Outlet /&gt;</code> component, and where does it go?</p>
+    <p class="example"><strong>Example:</strong> A layout can contain shared navbar and footer elements while <code>&lt;Outlet /&gt;</code> swaps in <code>Home</code>, <code>About</code>, or <code>Projects</code> for the matching child route.</p>
+    <div class="demo">
+      <span class="demo-title">Interactive demo</span>
+      <div class="demo-layout">
+        <nav aria-label="Demo navigation">
+          <button class="demo-button active" type="button" data-outlet-page="Home">Home</button>
+          <button class="demo-button" type="button" data-outlet-page="About">About</button>
+          <button class="demo-button" type="button" data-outlet-page="Projects">Projects</button>
+        </nav>
+        <div class="demo-outlet" id="demo-outlet">
+          <strong>&lt;Outlet /&gt;</strong> is rendering the Home page.
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><code>&lt;Outlet /&gt;</code> is the placeholder where a parent route renders whichever child route currently matches.</p>
+        <p>It goes in the parent (layout) component, at the spot where the page content should appear, usually below the shared nav or header:</p>
+        <pre>function Layout() {
+  return (
+    &lt;&gt;
+      &lt;nav&gt;...&lt;/nav&gt;
+      &lt;Outlet /&gt;
+    &lt;/&gt;
+  );
+}</pre>
+      </div>
+    </details>
+  </article>
+
+</div>
+<script>
+const linkOutput = document.getElementById('link-demo-output');
+document.querySelectorAll('[data-demo-link]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const route = button.dataset.demoLink;
+    history.pushState({}, '', '#' + route);
+    linkOutput.textContent = `Current demo route: ${route} (page did not reload)`;
+  });
+});
+document.querySelector('[data-demo-reset]').addEventListener('click', () => {
+  history.replaceState({}, '', location.pathname);
+  linkOutput.textContent = 'Current demo route: /';
+});
+
+const productInput = document.getElementById('product-id');
+const reviewInput = document.getElementById('review-id');
+const paramsOutput = document.getElementById('params-demo-output');
+function updateParamsDemo() {
+  const productId = productInput.value || '...';
+  const reviewId = reviewInput.value || '...';
+  paramsOutput.textContent =
+    `/products/${productId}/reviews/${reviewId} → productId: "${productId}", reviewId: "${reviewId}"`;
+}
+productInput.addEventListener('input', updateParamsDemo);
+reviewInput.addEventListener('input', updateParamsDemo);
+
+const navigationForm = document.getElementById('navigation-demo');
+const navigationOutput = document.getElementById('navigation-demo-output');
+navigationForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  history.replaceState({}, '', '#/success');
+  navigationOutput.textContent = 'Current demo route: /success (the /contact history entry was replaced)';
+});
+document.getElementById('navigation-reset').addEventListener('click', () => {
+  history.replaceState({}, '', location.pathname);
+  navigationOutput.textContent = 'Current demo route: /contact';
+});
+
+const outlet = document.getElementById('demo-outlet');
+document.querySelectorAll('[data-outlet-page]').forEach((button) => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('[data-outlet-page]').forEach((item) => item.classList.remove('active'));
+    button.classList.add('active');
+    outlet.innerHTML = `<strong>&lt;Outlet /&gt;</strong> is rendering the ${button.dataset.outletPage} page.`;
+  });
+});
+</script>
+</body>
+</html>
