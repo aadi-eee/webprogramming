@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Week 14_1 · API Integration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdfaf4;
+    --card: #fffefb;
+    --maroon: #6b0f1a;
+    --maroon-soft: #7d1424;
+    --pink: #f3c6dc;
+    --butter: #f8e6a8;
+    --ink: #1c1110;
+    --muted: #6f625f;
+    --serif: "Instrument Serif", "Times New Roman", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 28px clamp(20px, 5vw, 64px) 72px;
+    border-left: 14px solid var(--pink);
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.5;
+  }
+  .page { max-width: 1100px; margin: 0 auto; }
+
+  .topbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+
+  .hero { text-align: center; margin-bottom: 56px; }
+  .badge {
+    display: inline-block;
+    padding: 0 16px;
+    background: var(--butter);
+    color: var(--maroon);
+    border: 1px dashed var(--ink);
+    border-radius: 999px;
+    font-size: .95rem;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 7vw, 4.2rem);
+    line-height: 1.05;
+  }
+  h1 em { color: var(--maroon-soft); font-style: italic; }
+  .lead { max-width: 56ch; margin: 0 auto; color: var(--muted); font-size: 1.2rem; }
+
+  h2 { margin: 0 0 18px; font-weight: 400; font-size: 2rem; line-height: 1.1; }
+  section.block { margin-bottom: 52px; }
+
+  .btn {
+    display: inline-block;
+    padding: 5px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--maroon);
+    background: var(--maroon);
+    color: #fff;
+    font: inherit;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--butter);
+  }
+  .btn:hover { transform: translate(-1px, -1px); }
+  .btn.pill {
+    background: transparent;
+    color: var(--maroon);
+    border: 1px dashed var(--ink);
+    box-shadow: none;
+  }
+  .btn.pill:hover { background: var(--butter); transform: none; }
+  .btn:focus-visible, summary:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* task cards: three across */
+  .tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+  .task, .ex {
+    background: var(--card);
+    border: 1px dotted var(--ink);
+    border-radius: 22px;
+    padding: 24px 26px 26px;
+    box-shadow: 0 8px 24px rgba(60, 40, 20, .06);
+  }
+  .task h3 { margin: 0 0 10px; font-weight: 400; color: var(--maroon); font-size: 1.7rem; line-height: 1.15; }
+  .weight {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 10px;
+    background: var(--butter);
+    color: var(--maroon);
+    border: 1px dashed var(--ink);
+    border-radius: 999px;
+    font-size: .85rem;
+    vertical-align: middle;
+  }
+  .task p { margin: 0 0 10px; }
+  .task ul { margin: 0 0 16px; padding-left: 22px; }
+  .task li { margin-bottom: 2px; }
+
+  /* exercises */
+  .ex { margin-bottom: 22px; }
+  .ex-label { margin: 0 0 6px; color: var(--maroon); font-size: .95rem; letter-spacing: .14em; }
+  .ex .q { margin: 0 0 10px; font-size: 1.35rem; }
+  .ex .eg { margin: 0 0 14px; color: var(--muted); }
+  .demo {
+    margin: 14px 0;
+    padding: 14px 16px;
+    background: var(--bg);
+    border: 1px solid #e6dccb;
+    border-radius: 16px;
+  }
+  .demo-title { margin: 0 0 10px; color: var(--maroon); font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; }
+  .out {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid #e6dccb;
+    border-radius: 12px;
+    font-family: var(--mono);
+    font-size: .85rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 2.6em;
+  }
+  .out.err { color: #a3162f; }
+
+  details { margin-top: 12px; }
+  summary {
+    display: inline-block;
+    cursor: pointer;
+    padding: 3px 18px;
+    border: 1px dashed var(--ink);
+    border-radius: 999px;
+    color: var(--maroon);
+    font-size: 1.05rem;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: var(--butter); }
+  details[open] summary { background: var(--maroon); color: #fff; border: 1px solid var(--maroon); }
+  .answer { margin-top: 12px; }
+  .answer p { margin: 0 0 10px; }
+  pre {
+    background: #2a0a10;
+    color: #fbeef0;
+    padding: 16px 18px;
+    border-radius: 16px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: .85rem;
+    line-height: 1.55;
+    margin: 10px 0;
+  }
+  code { font-family: var(--mono); }
+  p code, li code {
+    background: var(--pink);
+    padding: 1px 8px;
+    border-radius: 8px;
+    font-size: .75em;
+  }
+  @media (max-width: 600px) {
+    body { border-left-width: 8px; }
+    .task, .ex { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <nav class="topbar">
+    <a class="btn pill" href="https://aadi-eee.github.io/webprogramming/">← All weeks</a>
+    <a class="btn" href="https://aadi-eee.github.io/github-powered-portfolio/#/" target="_blank" rel="noopener noreferrer">Open my portfolio ↗</a>
+  </nav>
+
+  <header class="hero">
+  <span class="badge">Week 14_1</span>
+  <h1>API <em>Integration</em></h1>
+  <p class="lead">Fetching real data from a web API in React: the Fetch API, loading and error states, a reusable <code>useFetch</code> hook and the GitHub REST API. Here are this week's three tasks.</p>
+  </header>
+
+  <section class="block">
+  <h2>Tasks</h2>
+  <div class="tasks">
+
+  <section class="task">
+    <h3>Homework</h3>
+    <p>GitHub-Powered Portfolio.</p>
+    <ul>
+      <li><code>useFetch</code> hook in <code>src/hooks/useFetch.js</code></li>
+      <li>Projects page lists repos from the GitHub API</li>
+      <li>Language filter with <code>useState</code> + <code>.filter()</code></li>
+      <li>Detail page at <code>/projects/:name</code> with repo info and the last 3 commits</li>
+      <li>About page with avatar, bio and followers</li>
+    </ul>
+    <div class="row">
+      <a class="btn" href="https://aadi-eee.github.io/github-powered-portfolio/#/" target="_blank" rel="noopener noreferrer">Open portfolio ↗</a>
+      <a class="btn pill" href="https://github.com/aadi-eee/github-powered-portfolio" target="_blank" rel="noopener noreferrer">See code ↗</a>
+    </div>
+  </section>
+
+  <section class="task">
+    <h3>Practice challenge</h3>
+    <p>GitHub Repository Explorer: type a username, see their latest repos.</p>
+    <ul>
+      <li>Text input for a GitHub username</li>
+      <li>Loading spinner while fetching</li>
+      <li>Repo cards with name, description, stars, language and last updated</li>
+      <li>Error message for invalid usernames (404)</li>
+      <li>Click a card to open the repo on GitHub. Bonus: language filter dropdown</li>
+    </ul>
+    <div class="row">
+      <a class="btn" href="https://aadi-eee.github.io/git-explorer/" target="_blank" rel="noopener noreferrer">Open app ↗</a>
+      <a class="btn pill" href="https://github.com/aadi-eee/git-explorer" target="_blank" rel="noopener noreferrer">See code ↗</a>
+    </div>
+  </section>
+
+  <section class="task">
+    <h3>Practice exercises 1–4</h3>
+    <p>Four short questions on <code>async</code> effects, <code>fetch</code>, JSON parsing and response checks. My answers are on this page.</p>
+    <a class="btn pill" href="#exercises">Jump to exercises ↓</a>
+  </section>
+
+  </div>
+  </section>
+
+  <section class="block">
+  <h2 id="exercises">Practice exercises</h2>
+
+  <article class="ex">
+    <p class="ex-label">EXERCISE 1</p>
+    <p class="q">Why can't you mark the <code>useEffect</code> callback itself as <code>async</code>?</p>
+    <p class="eg"><strong>Example:</strong> <code>useEffect(async () =&gt; {...})</code> makes the callback return a Promise, but React expects nothing or a cleanup function.</p>
+    <div class="demo">
+      <p class="demo-title">Interactive demo</p>
+      <button class="btn pill" data-demo="1">Run async callback</button>
+      <div class="out" id="out1" aria-live="polite">Press the button to run it.</div>
+    </div>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p>An <code>async</code> function always returns a Promise. React expects the effect callback to return either nothing or a cleanup function, so it would treat the Promise as the cleanup. That breaks cleanup and React logs a warning.</p>
+        <p>Define an async function inside the effect and call it:</p>
+<pre><code>useEffect(() =&gt; {
+  async function load() {
+    const res = await fetch(url);
+    setData(await res.json());
+  }
+  load();
+}, [url]);</code></pre>
+      </div>
+    </details>
+  </article>
+
+  <article class="ex">
+    <p class="ex-label">EXERCISE 2</p>
+    <p class="q">Write a component that fetches post #1 from JSONPlaceholder when it mounts, and shows the title or an error message.</p>
+    <p class="eg"><strong>Example:</strong> The component shows "Loading...", then the post title. If the request fails it shows "Error: HTTP 404".</p>
+    <div class="demo">
+      <p class="demo-title">Interactive demo</p>
+      <div class="row">
+        <button class="btn pill" data-demo="2" data-arg="ok">Fetch post #1</button>
+        <button class="btn pill" data-demo="2" data-arg="bad">Break the URL</button>
+      </div>
+      <div class="out" id="out2" aria-live="polite">Press a button to run it.</div>
+    </div>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+<pre><code>import { useState, useEffect } from "react";
+
+function Post() {
+  const [post, setPost] = useState(null);
+  const [error, setError] = useState(null);
+
+  useEffect(() =&gt; {
+    async function load() {
+      try {
+        const res = await fetch(
+          "https://jsonplaceholder.typicode.com/posts/1"
+        );
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setPost(await res.json());
+      } catch (err) {
+        setError(err.message);
+      }
+    }
+    load();
+  }, []); // empty array: run once on mount
+
+  if (error) return &lt;p&gt;Error: {error}&lt;/p&gt;;
+  if (!post) return &lt;p&gt;Loading...&lt;/p&gt;;
+  return &lt;h2&gt;{post.title}&lt;/h2&gt;;
+}
+
+export default Post;</code></pre>
+      </div>
+    </details>
+  </article>
+
+  <article class="ex">
+    <p class="ex-label">EXERCISE 3</p>
+    <p class="q">What is the difference between <code>JSON.parse(text)</code> and <code>response.json()</code>?</p>
+    <p class="eg"><strong>Example:</strong> <code>JSON.parse('{"id":1}')</code> gives an object immediately, while <code>await response.json()</code> waits for the body to arrive first.</p>
+    <div class="demo">
+      <p class="demo-title">Interactive demo</p>
+      <button class="btn pill" data-demo="3">Run both</button>
+      <div class="out" id="out3" aria-live="polite">Press the button to run it.</div>
+    </div>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p><code>JSON.parse(text)</code> is synchronous. It turns a JSON string you already have in memory into a JavaScript value.</p>
+        <p><code>response.json()</code> is asynchronous. It reads the response body stream to the end and then parses it as JSON, returning a Promise, so you need <code>await</code> or <code>.then()</code>. Both throw if the JSON is invalid.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="ex">
+    <p class="ex-label">EXERCISE 4</p>
+    <p class="q">Your fetch succeeds (HTTP 200) but the data looks wrong. You add a <code>console.log</code> and see the response body. How would you check the status code and content-type programmatically?</p>
+    <p class="eg"><strong>Example:</strong> A 200 response with <code>text/html</code> usually means you hit the wrong URL, such as an error or login page, instead of the API.</p>
+    <div class="demo">
+      <p class="demo-title">Interactive demo</p>
+      <div class="row">
+        <button class="btn pill" data-demo="4" data-arg="ok">Check good URL</button>
+        <button class="btn pill" data-demo="4" data-arg="bad">Check missing URL</button>
+      </div>
+      <div class="out" id="out4" aria-live="polite">Press a button to run it.</div>
+    </div>
+    <details>
+      <summary>Show answer</summary>
+      <div class="answer">
+        <p>Read them from the <code>Response</code> object before parsing the body:</p>
+<pre><code>const res = await fetch(url);
+
+console.log(res.status);                        // 200
+console.log(res.ok);                            // true for 200-299
+console.log(res.headers.get("content-type"));   // e.g. "application/json; charset=utf-8"
+
+const type = res.headers.get("content-type") || "";
+if (!type.includes("application/json")) {
+  const text = await res.text();                // inspect what came back
+  throw new Error("Expected JSON but got: " + type);
+}
+const data = await res.json();</code></pre>
+      </div>
+    </details>
+  </article>
+  </section>
+
+</main>
+
+<script>
+const BASE = "https://jsonplaceholder.typicode.com/posts/";
+const $ = id => document.getElementById(id);
+function show(id, text, isErr) {
+  const o = $(id);
+  o.textContent = text;
+  o.className = "out" + (isErr ? " err" : "");
+}
+const demos = {
+  1: async () => {
+    const effect = async () => { return () => console.log("cleanup"); };
+    const result = effect();
+    const resolved = await result;
+    show("out1",
+      "const effect = async () => { ... };\n" +
+      "const result = effect();\n\n" +
+      "result instanceof Promise  ->  " + (result instanceof Promise) + "\n" +
+      "typeof result             ->  " + typeof result + "\n\n" +
+      "React wants undefined or a cleanup function back,\n" +
+      "but an async callback always hands it a Promise.\n" +
+      "(The cleanup only shows up after awaiting: typeof " + typeof resolved + ")");
+  },
+  2: async arg => {
+    show("out2", "Loading...");
+    try {
+      const res = await fetch(arg === "bad" ? BASE + "99999999" : BASE + "1");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const post = await res.json();
+      show("out2", post.title);
+    } catch (err) {
+      show("out2", "Error: " + err.message, true);
+    }
+  },
+  3: async () => {
+    show("out3", "Loading...");
+    try {
+      const a = JSON.parse('{"id": 1, "name": "Aaditi"}');
+      const res = await fetch(BASE + "1");
+      const promise = res.json();
+      const isPromise = promise instanceof Promise;
+      const b = await promise;
+      show("out3",
+        "JSON.parse(text)\n" +
+        "  input: a string already in memory\n" +
+        "  returns right away: " + JSON.stringify(a) + "\n\n" +
+        "response.json()\n" +
+        "  input: the body of a fetch response\n" +
+        "  returns a Promise: " + isPromise + "\n" +
+        "  after await: post id " + b.id + ', title "' + b.title.slice(0, 30) + '..."');
+    } catch (err) {
+      show("out3", "Error: " + err.message, true);
+    }
+  },
+  4: async arg => {
+    show("out4", "Loading...");
+    try {
+      const res = await fetch(arg === "bad" ? BASE + "99999999" : BASE + "1");
+      const type = res.headers.get("content-type") || "(none)";
+      show("out4",
+        "res.status   ->  " + res.status + "\n" +
+        "res.ok       ->  " + res.ok + "\n" +
+        "content-type ->  " + type + "\n" +
+        "is JSON?     ->  " + type.includes("application/json"),
+        !res.ok);
+    } catch (err) {
+      show("out4", "Error: " + err.message, true);
+    }
+  }
+};
+document.querySelectorAll("[data-demo]").forEach(btn => {
+  btn.addEventListener("click", () => demos[btn.dataset.demo](btn.dataset.arg));
+});
+</script>
+</body>
+</html>
