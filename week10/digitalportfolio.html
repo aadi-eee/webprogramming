@@ -351,7 +351,7 @@ dialog[open]{animation:pop .25s ease-out}
   </div>
   <div class="skills-sheet">
     <span class="skills-sticker">always learning!</span>
-    <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Git &amp; GitHub</span></div>
+    <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>Git &amp; GitHub</span></div>
   </div>
 </section>
 
@@ -406,7 +406,7 @@ const ME={
   education:[{school:"Gachon university",course:"Computer Engineering",years:"2025 – Present",note:"Learning to code"}],
   languages:["Python","Java","HTML"],
   interests:["Web development","Problem solving","Algorithms","Open source","Music","Travelling"],
-  skills:["HTML","CSS","JavaScript","React","Git & GitHub"],
+  skills:["HTML","CSS","JavaScript","React","Node.js","Git & GitHub"],
   tools:["VS Code","Git","GitHub","Terminal","IntelliJ"],
   email:"aaditi5000@gmail.com",
   hello:"I’m open to projects, collabs and new friends.",
@@ -638,6 +638,8 @@ document.querySelectorAll('.shot input').forEach(i=>i.onchange=e=>{
   const { useState } = React;
 
   const projects = [
+    { id: 25, title: "Node.js HTTP server", description: "A Node.js server with HTTP routes, dotenv-based PORT configuration, a JSON file endpoint, and 404 handling.", tech: ["Node.js", "JavaScript", "HTTP", "JSON"], github: "https://github.com/aadi-eee/week15", demo: "https://aadi-eee.github.io/week15/node-server-lab.html" },
+    { id: 26, title: "Student grade calculator CLI", description: "A Node.js command-line project that reads scores from JSON, calculates averages and letter grades, and writes the results.", tech: ["Node.js", "JavaScript", "JSON"], github: "https://github.com/aadi-eee/week15", demo: "https://aadi-eee.github.io/week15/grade-calculator.html" },
     { id: 2, title: "Student directory", description: "A StudentProfileCard with five props, used for three students.", tech: ["React", "CSS"], github: "https://github.com/aadi-eee/week11-hw2", demo: "https://aadi-eee.github.io/week11-hw2/" },
     { id: 3, title: "Course catalog", description: "CourseCard components with a required badge, rendered from an array.", tech: ["React", "CSS"], github: "https://github.com/aadi-eee/course-catalog", demo: "https://aadi-eee.github.io/course-catalog/" },
     { id: 4, title: "Class practice", description: "Eight React exercises on components, props and rendering.", tech: ["React", "JavaScript"], github: "https://github.com/aadi-eee/class-practice", demo: "https://aadi-eee.github.io/class-practice/week11hmwrk.html" },
