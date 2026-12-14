@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 3: To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <h2>My To-Do List</h2>
+  <input type="text" id="task" placeholder="New task">
+  <button id="add">+ Add</button>
+  <ul id="list" style="list-style:none;padding:0"></ul>
+  <p id="empty" class="muted">No tasks yet! Add one above.</p>
+  <script>
+    const list = document.getElementById("list");
+    const empty = document.getElementById("empty");
+    const input = document.getElementById("task");
+    function refresh() { empty.classList.toggle("hidden", list.children.length > 0); }
+    function addTask() {
+      const text = input.value.trim();
+      if (!text) return;
+      const li = document.createElement("li");
+      li.className = "item-row";
+      li.style.marginBottom = "6px";
+      const span = document.createElement("span");
+      span.textContent = text;
+      span.style.cursor = "pointer";
+      span.addEventListener("click", () => span.classList.toggle("done"));
+      const del = document.createElement("button");
+      del.className = "danger";
+      del.textContent = "✕";
+      del.addEventListener("click", () => { li.remove(); refresh(); });
+      li.append(span, del);
+      list.appendChild(li);
+      input.value = "";
+      refresh();
+    }
+    document.getElementById("add").addEventListener("click", addTask);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") addTask(); });
+  </script>
+</body>
+</html>

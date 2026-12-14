@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 12: Removing Elements</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <h1>Task 12: Removing Elements</h1>
+  <h2>Demo — Click ✕ to remove items</h2>
+  <ul id="list" style="list-style:none;padding:0">
+    <li class="item-row"><span>Apples</span><button class="danger" aria-label="Remove Apples">✕</button></li>
+    <li class="item-row"><span>Bananas</span><button class="danger" aria-label="Remove Bananas">✕</button></li>
+    <li class="item-row"><span>Cherries</span><button class="danger" aria-label="Remove Cherries">✕</button></li>
+    <li class="item-row"><span>Dates</span><button class="danger" aria-label="Remove Dates">✕</button></li>
+  </ul>
+  <button id="restore">Restore items</button>
+  <script>
+    const list = document.getElementById("list");
+    const names = ["Apples", "Bananas", "Cherries", "Dates"];
+    function makeRow(name) {
+      const li = document.createElement("li");
+      li.className = "item-row";
+      li.style.marginBottom = "6px";
+      const span = document.createElement("span");
+      span.textContent = name;
+      const x = document.createElement("button");
+      x.className = "danger";
+      x.textContent = "✕";
+      x.addEventListener("click", () => li.remove());
+      li.append(span, x);
+      return li;
+    }
+    list.innerHTML = "";
+    names.forEach(n => list.appendChild(makeRow(n)));
+    document.getElementById("restore").addEventListener("click", () => {
+      list.innerHTML = "";
+      names.forEach(n => list.appendChild(makeRow(n)));
+    });
+  </script>
+</body>
+</html>

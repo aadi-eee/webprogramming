@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 5: innerHTML</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <h1>Task 5: innerHTML</h1>
+  <div class="box">
+    <h3>Safe: textContent</h3>
+    <div id="safe" class="muted">(nothing yet)</div>
+    <button id="safe-btn">Set textContent</button>
+  </div>
+  <div class="box">
+    <h3>Risky: innerHTML</h3>
+    <div id="risky" class="muted">(nothing yet)</div>
+    <button id="risky-btn" class="danger">Set innerHTML</button>
+  </div>
+  <p class="muted">Both buttons insert the string <code>&lt;b&gt;Bold?&lt;/b&gt; &lt;i&gt;Italic?&lt;/i&gt;</code>. textContent shows it as plain text; innerHTML parses it as real HTML.</p>
+  <script>
+    const html = "<b>Bold?</b> <i>Italic?</i>";
+    document.getElementById("safe-btn").addEventListener("click", () => { document.getElementById("safe").textContent = html; });
+    document.getElementById("risky-btn").addEventListener("click", () => { document.getElementById("risky").innerHTML = html; });
+  </script>
+</body>
+</html>

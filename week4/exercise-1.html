@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 1: Click Counter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <button id="btn">Click me!</button>
+  <div class="count" id="count">0</div>
+  <p id="msg" class="muted">Keep clicking...</p>
+  <script>
+    let n = 0;
+    const msgs = {5: "Nice, 5 clicks!", 10: "Double digits!", 20: "You're on fire!"};
+    document.getElementById("btn").addEventListener("click", () => {
+      n++;
+      document.getElementById("count").textContent = n;
+      document.getElementById("msg").textContent = msgs[n] || (n > 20 ? "Unstoppable!" : "Keep clicking...");
+    });
+  </script>
+</body>
+</html>

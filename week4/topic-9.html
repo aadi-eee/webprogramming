@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 9: e.preventDefault()</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <h1>Task 9: e.preventDefault()</h1>
+  <div class="box">
+    <h3>Without preventDefault</h3>
+    <form action="" method="get">
+      <input type="text" name="q" placeholder="Type something">
+      <button type="submit">Submit (page reloads!)</button>
+    </form>
+  </div>
+  <div class="box">
+    <h3>With preventDefault</h3>
+    <form id="safe-form">
+      <input type="text" id="safe-input" placeholder="Type something">
+      <button type="submit">Submit (no reload!)</button>
+    </form>
+    <p id="result" class="muted"></p>
+  </div>
+  <script>
+    document.getElementById("safe-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = document.getElementById("safe-input").value;
+      document.getElementById("result").textContent = "Submitted without reload: " + (v || "(empty)");
+    });
+  </script>
+</body>
+</html>

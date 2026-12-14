@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 2: Profile Card</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <div class="profile" id="card">
+    <div class="avatar">👩‍💻</div>
+    <h2>Your Name</h2>
+    <p>Web Programming Student</p>
+    <button id="toggle">🌙 Dark Mode</button>
+  </div>
+  <script>
+    const card = document.getElementById("card");
+    const btn = document.getElementById("toggle");
+    btn.addEventListener("click", () => {
+      card.classList.toggle("dark");
+      btn.textContent = card.classList.contains("dark") ? "☀️ Light Mode" : "🌙 Dark Mode";
+    });
+  </script>
+</body>
+</html>

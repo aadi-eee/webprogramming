@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 11: createElement</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <h1>Task 11: createElement</h1>
+  <h2>Live Demo — Build a list dynamically</h2>
+  <button id="add">+ Add Item</button>
+  <ul id="list">
+    <li>Learn HTML (example item)</li>
+  </ul>
+  <p class="muted" id="counter">1 item</p>
+  <script>
+    const list = document.getElementById("list");
+    const counter = document.getElementById("counter");
+    let n = 1;
+    document.getElementById("add").addEventListener("click", () => {
+      n++;
+      const li = document.createElement("li");
+      li.textContent = "New item #" + n;
+      list.appendChild(li);
+      const c = list.children.length;
+      counter.textContent = c + (c === 1 ? " item" : " items");
+    });
+  </script>
+</body>
+</html>

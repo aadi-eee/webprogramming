@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 8: The Event Object (e)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <h1>Task 8: The Event Object (e)</h1>
+  <h2>Event Explorer</h2>
+  <button id="a">Button A</button>
+  <button id="b">Button B</button>
+  <h3>Event Log (Last 5 events)</h3>
+  <ul class="log" id="log"><li>← Interact with elements above to see events</li></ul>
+  <script>
+    const log = document.getElementById("log");
+    const entries = [];
+    function record(e) {
+      entries.unshift("type: " + e.type + " | target: " + e.target.textContent + " | x: " + e.clientX + ", y: " + e.clientY);
+      entries.length = Math.min(entries.length, 5);
+      log.innerHTML = "";
+      entries.forEach(t => { const li = document.createElement("li"); li.textContent = t; log.appendChild(li); });
+    }
+    ["a", "b"].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener("click", record);
+      el.addEventListener("mouseover", record);
+    });
+  </script>
+</body>
+</html>

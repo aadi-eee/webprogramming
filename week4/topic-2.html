@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2: Selecting Elements</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <h1>Task 2: Selecting Elements</h1>
+  <h2>Interactive Demo</h2>
+  <div class="box">
+    <h2 id="greeting">I am the element with id="greeting"</h2>
+    <button id="btn-text">Change Text</button>
+    <button id="btn-color">Change Color</button>
+    <button id="btn-reset">Reset</button>
+  </div>
+  <script>
+    const g = document.getElementById("greeting");
+    const original = g.textContent;
+    document.getElementById("btn-text").addEventListener("click", () => { g.textContent = "Text changed with getElementById!"; });
+    document.getElementById("btn-color").addEventListener("click", () => { g.style.color = "#dc2626"; });
+    document.getElementById("btn-reset").addEventListener("click", () => { g.textContent = original; g.style.color = ""; });
+  </script>
+</body>
+</html>

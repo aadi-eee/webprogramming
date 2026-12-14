@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 4: Student Search</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <h2>Student Search</h2>
+  <input type="text" id="search" placeholder="Search students...">
+  <ul id="list" style="list-style:none;padding:0">
+    <li class="card student"><strong>Alice Carter</strong> — Cyber Security</li>
+    <li class="card student"><strong>Brian Miller</strong> — Game Development</li>
+    <li class="card student"><strong>Chloe Davis</strong> — UI/UX Design</li>
+    <li class="card student"><strong>David Smith</strong> — Information Systems</li>
+    <li class="card student"><strong>Elena Rossi</strong> — Machine Learning</li>
+    <li class="card student"><strong>Felix Zhang</strong> — Network Engineering</li>
+  </ul>
+  <p id="none" class="muted hidden">No students found.</p>
+  <script>
+    const input = document.getElementById("search");
+    const students = document.querySelectorAll(".student");
+    const none = document.getElementById("none");
+    input.addEventListener("input", () => {
+      const q = input.value.toLowerCase().trim();
+      let shown = 0;
+      students.forEach(s => {
+        const match = s.textContent.toLowerCase().includes(q);
+        s.classList.toggle("hidden", !match);
+        if (match) shown++;
+      });
+      none.classList.toggle("hidden", shown > 0);
+    });
+  </script>
+</body>
+</html>

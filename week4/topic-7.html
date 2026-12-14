@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 7: addEventListener</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <h1>Task 7: addEventListener</h1>
+  <h2>Interactive Demo</h2>
+  <button id="btn">Click me!</button>
+  <p>Click count:</p>
+  <div class="count" id="count">0</div>
+  <script>
+    let n = 0;
+    document.getElementById("btn").addEventListener("click", () => {
+      n++;
+      document.getElementById("count").textContent = n;
+    });
+  </script>
+</body>
+</html>

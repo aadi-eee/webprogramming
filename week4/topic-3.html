@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 3: querySelector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <h1>Task 3: querySelector</h1>
+  <h2>Interactive Demo — Selector Playground</h2>
+  <div class="box" id="playground">
+    <div id="main-title" class="card">#main-title (div)</div>
+    <div class="card active">.card.active (div)</div>
+    <div class="list-item card">.list-item (div)</div>
+    <div class="list-item card">.list-item (div)</div>
+    <button id="plain-btn">button</button>
+  </div>
+  <button id="one">querySelector()</button>
+  <button id="all">querySelectorAll()</button>
+  <p class="muted" id="info">querySelector returns the first match; querySelectorAll returns all matches.</p>
+  <script>
+    const clear = () => document.querySelectorAll(".hit").forEach(el => el.classList.remove("hit"));
+    const info = document.getElementById("info");
+    document.getElementById("one").addEventListener("click", () => {
+      clear();
+      document.querySelector(".list-item").classList.add("hit");
+      info.textContent = "document.querySelector('.list-item') → highlighted the FIRST match only.";
+    });
+    document.getElementById("all").addEventListener("click", () => {
+      clear();
+      const found = document.querySelectorAll(".list-item");
+      found.forEach(el => el.classList.add("hit"));
+      info.textContent = "document.querySelectorAll('.list-item') → highlighted ALL " + found.length + " matches.";
+    });
+  </script>
+</body>
+</html>

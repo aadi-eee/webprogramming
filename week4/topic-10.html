@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 10: Event Bubbling & Delegation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <h1>Task 10: Event Bubbling &amp; Delegation</h1>
+  <h2>Part 1: Event Bubbling Visualizer</h2>
+  <div class="nest" id="gp">
+    <p>Grandparent (div)</p>
+    <div class="nest" id="p">
+      <p>Parent (div)</p>
+      <button id="child">Click Me!</button>
+    </div>
+  </div>
+  <p id="bubble-msg" class="muted">Click the button above to see the event bubble up...</p>
+
+  <h2>Part 2: Event Delegation in Action</h2>
+  <p>Because events bubble up, we put <strong>ONE listener on the parent list</strong> instead of attaching listeners to every single delete button. Try adding new items below — their delete buttons work automatically without adding new listeners!</p>
+  <input type="text" id="task-input" placeholder="New task">
+  <button id="add-task">Add Task</button>
+  <ul id="tasks">
+    <li class="item-row"><span>Task 1</span><button class="danger">Delete</button></li>
+    <li class="item-row"><span>Task 2</span><button class="danger">Delete</button></li>
+  </ul>
+  <script>
+    // Part 1
+    const msg = document.getElementById("bubble-msg");
+    const path = [];
+    function flash(el, label) {
+      el.addEventListener("click", () => {
+        path.push(label);
+        el.classList.add("flash");
+        setTimeout(() => el.classList.remove("flash"), 600);
+      });
+    }
+    flash(document.getElementById("p"), "Parent");
+    flash(document.getElementById("gp"), "Grandparent");
+    document.getElementById("child").addEventListener("click", () => { path.length = 0; path.push("Button"); });
+    document.getElementById("gp").addEventListener("click", () => { msg.textContent = "Bubbled: " + path.join(" → "); });
+
+    // Part 2
+    const list = document.getElementById("tasks");
+    list.addEventListener("click", (e) => {
+      if (e.target.tagName === "BUTTON") e.target.parentElement.remove();
+    });
+    let count = 2;
+    document.getElementById("add-task").addEventListener("click", () => {
+      const input = document.getElementById("task-input");
+      const text = input.value.trim() || "Task " + (++count);
+      const li = document.createElement("li");
+      li.className = "item-row";
+      const span = document.createElement("span");
+      span.textContent = text;
+      const del = document.createElement("button");
+      del.className = "danger";
+      del.textContent = "Delete";
+      li.append(span, del);
+      list.appendChild(li);
+      input.value = "";
+    });
+  </script>
+</body>
+</html>

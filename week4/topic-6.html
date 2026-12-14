@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 6: classList</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="index.html">← Back to Week 4</a>
+  <h1>Task 6: classList</h1>
+  <h2>Interactive Demo</h2>
+  <div id="box" class="demo-box">I am the demo box</div>
+  <button data-act="add">add('highlighted')</button>
+  <button data-act="remove">remove('highlighted')</button>
+  <button data-act="dark">toggle('dark')</button>
+  <button data-act="rounded">toggle('rounded')</button>
+  <script>
+    const box = document.getElementById("box");
+    document.querySelectorAll("button[data-act]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const a = btn.dataset.act;
+        if (a === "add") box.classList.add("highlighted");
+        else if (a === "remove") box.classList.remove("highlighted");
+        else box.classList.toggle(a);
+      });
+    });
+  </script>
+</body>
+</html>
