@@ -52,3 +52,4 @@ pre { background: var(--brown); color: var(--butter); padding: 16px; overflow-x:
 .item-row { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px dotted var(--ink); padding: 4px 12px; }
 .item-row button { margin: 0; padding: 0 10px; }
 .hidden { display: none; }
+h1 { color: var(--maroon); }
