@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Task 3: querySelector</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="page">
   <a class="back" href="index.html">← Back to Week 4</a>
   <h1>Task 3: querySelector</h1>
   <h2>Interactive Demo — Selector Playground</h2>
@@ -20,6 +22,7 @@
   <button id="one">querySelector()</button>
   <button id="all">querySelectorAll()</button>
   <p class="muted" id="info">querySelector returns the first match; querySelectorAll returns all matches.</p>
+</div>
   <script>
     const clear = () => document.querySelectorAll(".hit").forEach(el => el.classList.remove("hit"));
     const info = document.getElementById("info");

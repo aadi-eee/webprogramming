@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Task 5: innerHTML</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="page">
   <a class="back" href="index.html">← Back to Week 4</a>
   <h1>Task 5: innerHTML</h1>
   <div class="box">
@@ -20,6 +22,7 @@
     <button id="risky-btn" class="danger">Set innerHTML</button>
   </div>
   <p class="muted">Both buttons insert the string <code>&lt;b&gt;Bold?&lt;/b&gt; &lt;i&gt;Italic?&lt;/i&gt;</code>. textContent shows it as plain text; innerHTML parses it as real HTML.</p>
+</div>
   <script>
     const html = "<b>Bold?</b> <i>Italic?</i>";
     document.getElementById("safe-btn").addEventListener("click", () => { document.getElementById("safe").textContent = html; });

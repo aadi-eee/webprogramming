@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Exercise 4: Student Search</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="page">
   <a class="back" href="index.html">← Back to Week 4</a>
   <h2>Student Search</h2>
   <input type="text" id="search" placeholder="Search students...">
@@ -19,6 +21,7 @@
     <li class="card student"><strong>Felix Zhang</strong> — Network Engineering</li>
   </ul>
   <p id="none" class="muted hidden">No students found.</p>
+</div>
   <script>
     const input = document.getElementById("search");
     const students = document.querySelectorAll(".student");

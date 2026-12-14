@@ -4,15 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Exercise 3: To-Do List</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="page">
   <a class="back" href="index.html">← Back to Week 4</a>
   <h2>My To-Do List</h2>
   <input type="text" id="task" placeholder="New task">
   <button id="add">+ Add</button>
   <ul id="list" style="list-style:none;padding:0"></ul>
   <p id="empty" class="muted">No tasks yet! Add one above.</p>
+</div>
   <script>
     const list = document.getElementById("list");
     const empty = document.getElementById("empty");
