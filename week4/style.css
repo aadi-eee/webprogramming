@@ -53,3 +53,5 @@ pre { background: var(--brown); color: var(--butter); padding: 16px; overflow-x:
 .item-row button { margin: 0; padding: 0 10px; }
 .hidden { display: none; }
 h1 { color: var(--maroon); }
+.center li a:hover { transform: scale(1.03); }
+.center li a { transition: all .2s; }
