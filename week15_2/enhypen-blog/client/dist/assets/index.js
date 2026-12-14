@@ -34529,38 +34529,57 @@ function parseRoute() {
 
           , feedError && _react2.default.createElement('div', { className: "error-box", __self: this, __source: {fileName: _jsxFileName, lineNumber: 742}}, feedError)
 
-          , feedLoading && releases.length === 0 ? (
-            _react2.default.createElement('div', { className: "empty-box", __self: this, __source: {fileName: _jsxFileName, lineNumber: 745}}, "Fetching latest ENHYPEN tracks…"   )
+          , feedLoading ? (
+            _react2.default.createElement(_react2.default.Fragment, null
+              , _react2.default.createElement('div', { className: "loading-banner", role: "status", 'aria-live': "polite", __self: this, __source: {fileName: _jsxFileName, lineNumber: 746}}
+                , _react2.default.createElement('p', { className: "loading-banner-title", __self: this, __source: {fileName: _jsxFileName, lineNumber: 747}}, "✦ Tuning into ENHYPEN’s discography… ♡"     )
+                , _react2.default.createElement('p', { className: "loading-banner-sub", __self: this, __source: {fileName: _jsxFileName, lineNumber: 748}}, "Fetching official album covers & 30-second previews from iTunes — just a sec!"
+
+                )
+              )
+              , _react2.default.createElement('div', { className: "releases-grid", 'aria-hidden': "true", __self: this, __source: {fileName: _jsxFileName, lineNumber: 752}}
+                , [1, 2, 3].map((n) => (
+                  _react2.default.createElement('div', { key: n, className: "skeleton-tile", __self: this, __source: {fileName: _jsxFileName, lineNumber: 754}}
+                    , _react2.default.createElement('div', { className: "skeleton-box", style: { width: 68, height: 68, flex: 'none' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 755}} )
+                    , _react2.default.createElement('div', { style: { flex: 1, display: 'grid', gap: 8 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 756}}
+                      , _react2.default.createElement('div', { className: "skeleton-box", style: { height: 16, width: '75%' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 757}} )
+                      , _react2.default.createElement('div', { className: "skeleton-box", style: { height: 12, width: '55%' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 758}} )
+                      , _react2.default.createElement('div', { className: "skeleton-box", style: { height: 10, width: '35%' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 759}} )
+                    )
+                  )
+                ))
+              )
+            )
           ) : releases.length === 0 ? (
-            _react2.default.createElement('div', { className: "empty-box", __self: this, __source: {fileName: _jsxFileName, lineNumber: 747}}, "No matching tracks found. Try clicking All."      )
+            _react2.default.createElement('div', { className: "empty-box", __self: this, __source: {fileName: _jsxFileName, lineNumber: 766}}, "No matching tracks found. Try clicking All."      )
           ) : (
-            _react2.default.createElement('section', { className: "releases-grid", 'aria-label': "Live ENHYPEN tracks"  , __self: this, __source: {fileName: _jsxFileName, lineNumber: 749}}
+            _react2.default.createElement('section', { className: "releases-grid", 'aria-label': "Live ENHYPEN tracks"  , __self: this, __source: {fileName: _jsxFileName, lineNumber: 768}}
               , releases.map((track) => (
-                _react2.default.createElement('article', { key: track.trackId, className: "release-tile", __self: this, __source: {fileName: _jsxFileName, lineNumber: 751}}
-                  , _react2.default.createElement('div', { className: "release-head", __self: this, __source: {fileName: _jsxFileName, lineNumber: 752}}
-                    , _react2.default.createElement('img', { src: track.artworkUrl100, alt: `${track.collectionName} cover`, __self: this, __source: {fileName: _jsxFileName, lineNumber: 753}} )
-                    , _react2.default.createElement('div', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 754}}
-                      , _react2.default.createElement('h3', { style: { margin: 0, fontSize: '1.15rem', lineHeight: 1.2 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 755}}, track.trackName)
-                      , _react2.default.createElement('p', { style: { margin: '3px 0 0', fontSize: '0.88rem', color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 756}}
+                _react2.default.createElement('article', { key: track.trackId, className: "release-tile", __self: this, __source: {fileName: _jsxFileName, lineNumber: 770}}
+                  , _react2.default.createElement('div', { className: "release-head", __self: this, __source: {fileName: _jsxFileName, lineNumber: 771}}
+                    , _react2.default.createElement('img', { src: track.artworkUrl100, alt: `${track.collectionName} cover`, __self: this, __source: {fileName: _jsxFileName, lineNumber: 772}} )
+                    , _react2.default.createElement('div', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 773}}
+                      , _react2.default.createElement('h3', { style: { margin: 0, fontSize: '1.15rem', lineHeight: 1.2 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 774}}, track.trackName)
+                      , _react2.default.createElement('p', { style: { margin: '3px 0 0', fontSize: '0.88rem', color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 775}}
                         , track.collectionName
                       )
-                      , _react2.default.createElement('p', { style: { margin: '3px 0 0', fontFamily: 'var(--mono)', fontSize: '0.7rem', color: 'var(--sage)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 759}}
+                      , _react2.default.createElement('p', { style: { margin: '3px 0 0', fontFamily: 'var(--mono)', fontSize: '0.7rem', color: 'var(--sage)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 778}}
                         , _optionalChain([track, 'access', _17 => _17.releaseDate, 'optionalAccess', _18 => _18.slice, 'call', _19 => _19(0, 10)])
                       )
                     )
                   )
 
-                  , _react2.default.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 8 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 765}}
+                  , _react2.default.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 8 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 784}}
                     , track.previewUrl && (
                       _react2.default.createElement('button', {
                         type: "button",
                         className: `btn sm ${playingId === track.trackId ? 'sage' : 'ghost'}`,
-                        onClick: () => togglePreview(track), __self: this, __source: {fileName: _jsxFileName, lineNumber: 767}}
+                        onClick: () => togglePreview(track), __self: this, __source: {fileName: _jsxFileName, lineNumber: 786}}
 
                         , playingId === track.trackId ? '❚❚ Pause 30s' : '▶ Play 30s'
                       )
                     )
-                    , _react2.default.createElement('button', { type: "button", className: "btn sm" , onClick: () => blogAboutTrack(track), __self: this, __source: {fileName: _jsxFileName, lineNumber: 775}}, "+ Write review"
+                    , _react2.default.createElement('button', { type: "button", className: "btn sm" , onClick: () => blogAboutTrack(track), __self: this, __source: {fileName: _jsxFileName, lineNumber: 794}}, "+ Write review"
 
                     )
                   )
@@ -34573,121 +34592,121 @@ function parseRoute() {
 
       /* ==================== PAGE 4: WRITE / EDIT STORY ==================== */
       , route.page === 'write' && (
-        _react2.default.createElement('main', { className: "container narrow" , __self: this, __source: {fileName: _jsxFileName, lineNumber: 788}}
-          , _react2.default.createElement('div', { className: "editor-card", __self: this, __source: {fileName: _jsxFileName, lineNumber: 789}}
-            , _react2.default.createElement('div', { className: "reader-top", style: { marginBottom: 18 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 790}}
-              , _react2.default.createElement('div', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 791}}
-                , _react2.default.createElement('p', { className: "kicker", style: { marginBottom: 2 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 792}}
+        _react2.default.createElement('main', { className: "container narrow" , __self: this, __source: {fileName: _jsxFileName, lineNumber: 807}}
+          , _react2.default.createElement('div', { className: "editor-card", __self: this, __source: {fileName: _jsxFileName, lineNumber: 808}}
+            , _react2.default.createElement('div', { className: "reader-top", style: { marginBottom: 18 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 809}}
+              , _react2.default.createElement('div', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 810}}
+                , _react2.default.createElement('p', { className: "kicker", style: { marginBottom: 2 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 811}}
                   , editingId ? 'PATCH /api/posts/:id' : 'POST /api/posts'
                 )
-                , _react2.default.createElement('h1', { style: { margin: 0, fontSize: '2rem' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 795}}
+                , _react2.default.createElement('h1', { style: { margin: 0, fontSize: '2rem' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 814}}
                   , editingId ? 'Edit Story' : 'Write a New Story'
                 )
               )
-              , _react2.default.createElement('button', { type: "button", className: "btn ghost sm"  , onClick: () => go('/'), __self: this, __source: {fileName: _jsxFileName, lineNumber: 799}}, "Cancel"
+              , _react2.default.createElement('button', { type: "button", className: "btn ghost sm"  , onClick: () => go('/'), __self: this, __source: {fileName: _jsxFileName, lineNumber: 818}}, "Cancel"
 
               )
             )
 
-            , error && _react2.default.createElement('div', { className: "error-box", __self: this, __source: {fileName: _jsxFileName, lineNumber: 804}}, error)
+            , error && _react2.default.createElement('div', { className: "error-box", __self: this, __source: {fileName: _jsxFileName, lineNumber: 823}}, error)
 
-            , _react2.default.createElement('form', { onSubmit: handleSubmit, __self: this, __source: {fileName: _jsxFileName, lineNumber: 806}}
-              , _react2.default.createElement('div', { className: "form-grid", __self: this, __source: {fileName: _jsxFileName, lineNumber: 807}}
-                , _react2.default.createElement('div', { className: "field", __self: this, __source: {fileName: _jsxFileName, lineNumber: 808}}
-                  , _react2.default.createElement('label', { htmlFor: "f-title", __self: this, __source: {fileName: _jsxFileName, lineNumber: 809}}, "Title *" )
+            , _react2.default.createElement('form', { onSubmit: handleSubmit, __self: this, __source: {fileName: _jsxFileName, lineNumber: 825}}
+              , _react2.default.createElement('div', { className: "form-grid", __self: this, __source: {fileName: _jsxFileName, lineNumber: 826}}
+                , _react2.default.createElement('div', { className: "field", __self: this, __source: {fileName: _jsxFileName, lineNumber: 827}}
+                  , _react2.default.createElement('label', { htmlFor: "f-title", __self: this, __source: {fileName: _jsxFileName, lineNumber: 828}}, "Title *" )
                   , _react2.default.createElement('input', {
                     id: "f-title",
                     value: form.title,
                     onChange: (e) => setForm({ ...form, title: e.target.value }),
                     placeholder: "e.g. Brought The Heat Back Live Stage"      ,
-                    required: true, __self: this, __source: {fileName: _jsxFileName, lineNumber: 810}}
+                    required: true, __self: this, __source: {fileName: _jsxFileName, lineNumber: 829}}
                   )
                 )
-                , _react2.default.createElement('div', { className: "field", __self: this, __source: {fileName: _jsxFileName, lineNumber: 818}}
-                  , _react2.default.createElement('label', { htmlFor: "f-era", __self: this, __source: {fileName: _jsxFileName, lineNumber: 819}}, "Album / Era"  )
+                , _react2.default.createElement('div', { className: "field", __self: this, __source: {fileName: _jsxFileName, lineNumber: 837}}
+                  , _react2.default.createElement('label', { htmlFor: "f-era", __self: this, __source: {fileName: _jsxFileName, lineNumber: 838}}, "Album / Era"  )
                   , _react2.default.createElement('select', {
                     id: "f-era",
                     value: form.era,
-                    onChange: (e) => setForm({ ...form, era: e.target.value, coverImage: '' }), __self: this, __source: {fileName: _jsxFileName, lineNumber: 820}}
+                    onChange: (e) => setForm({ ...form, era: e.target.value, coverImage: '' }), __self: this, __source: {fileName: _jsxFileName, lineNumber: 839}}
 
                     , ERAS.map((era) => (
-                      _react2.default.createElement('option', { key: era, value: era, __self: this, __source: {fileName: _jsxFileName, lineNumber: 826}}, era)
+                      _react2.default.createElement('option', { key: era, value: era, __self: this, __source: {fileName: _jsxFileName, lineNumber: 845}}, era)
                     ))
                   )
                 )
-                , _react2.default.createElement('div', { className: "field", __self: this, __source: {fileName: _jsxFileName, lineNumber: 830}}
-                  , _react2.default.createElement('label', { htmlFor: "f-tag", __self: this, __source: {fileName: _jsxFileName, lineNumber: 831}}, "Category")
+                , _react2.default.createElement('div', { className: "field", __self: this, __source: {fileName: _jsxFileName, lineNumber: 849}}
+                  , _react2.default.createElement('label', { htmlFor: "f-tag", __self: this, __source: {fileName: _jsxFileName, lineNumber: 850}}, "Category")
                   , _react2.default.createElement('select', {
                     id: "f-tag",
                     value: form.tag,
-                    onChange: (e) => setForm({ ...form, tag: e.target.value }), __self: this, __source: {fileName: _jsxFileName, lineNumber: 832}}
+                    onChange: (e) => setForm({ ...form, tag: e.target.value }), __self: this, __source: {fileName: _jsxFileName, lineNumber: 851}}
 
                     , TAGS.filter((t) => t !== 'All').map((t) => (
-                      _react2.default.createElement('option', { key: t, value: t, __self: this, __source: {fileName: _jsxFileName, lineNumber: 838}}, t)
+                      _react2.default.createElement('option', { key: t, value: t, __self: this, __source: {fileName: _jsxFileName, lineNumber: 857}}, t)
                     ))
                   )
                 )
-                , _react2.default.createElement('div', { className: "field", __self: this, __source: {fileName: _jsxFileName, lineNumber: 842}}
-                  , _react2.default.createElement('label', { htmlFor: "f-member", __self: this, __source: {fileName: _jsxFileName, lineNumber: 843}}, "Member Focus" )
+                , _react2.default.createElement('div', { className: "field", __self: this, __source: {fileName: _jsxFileName, lineNumber: 861}}
+                  , _react2.default.createElement('label', { htmlFor: "f-member", __self: this, __source: {fileName: _jsxFileName, lineNumber: 862}}, "Member Focus" )
                   , _react2.default.createElement('input', {
                     id: "f-member",
                     value: form.member,
                     onChange: (e) => setForm({ ...form, member: e.target.value }),
-                    placeholder: "e.g. Jungwon & Sunoo"   , __self: this, __source: {fileName: _jsxFileName, lineNumber: 844}}
+                    placeholder: "e.g. Jungwon & Sunoo"   , __self: this, __source: {fileName: _jsxFileName, lineNumber: 863}}
                   )
                 )
-                , _react2.default.createElement('div', { className: "field", __self: this, __source: {fileName: _jsxFileName, lineNumber: 851}}
-                  , _react2.default.createElement('label', { htmlFor: "f-mood", __self: this, __source: {fileName: _jsxFileName, lineNumber: 852}}, "Mood")
+                , _react2.default.createElement('div', { className: "field", __self: this, __source: {fileName: _jsxFileName, lineNumber: 870}}
+                  , _react2.default.createElement('label', { htmlFor: "f-mood", __self: this, __source: {fileName: _jsxFileName, lineNumber: 871}}, "Mood")
                   , _react2.default.createElement('input', {
                     id: "f-mood",
                     value: form.mood,
                     onChange: (e) => setForm({ ...form, mood: e.target.value }),
-                    placeholder: "e.g. dreamy" , __self: this, __source: {fileName: _jsxFileName, lineNumber: 853}}
+                    placeholder: "e.g. dreamy" , __self: this, __source: {fileName: _jsxFileName, lineNumber: 872}}
                   )
                 )
-                , _react2.default.createElement('div', { className: "field", __self: this, __source: {fileName: _jsxFileName, lineNumber: 860}}
-                  , _react2.default.createElement('label', { htmlFor: "f-author", __self: this, __source: {fileName: _jsxFileName, lineNumber: 861}}, "Author")
+                , _react2.default.createElement('div', { className: "field", __self: this, __source: {fileName: _jsxFileName, lineNumber: 879}}
+                  , _react2.default.createElement('label', { htmlFor: "f-author", __self: this, __source: {fileName: _jsxFileName, lineNumber: 880}}, "Author")
                   , _react2.default.createElement('input', {
                     id: "f-author",
                     value: form.author,
-                    onChange: (e) => setForm({ ...form, author: e.target.value }), __self: this, __source: {fileName: _jsxFileName, lineNumber: 862}}
+                    onChange: (e) => setForm({ ...form, author: e.target.value }), __self: this, __source: {fileName: _jsxFileName, lineNumber: 881}}
                   )
                 )
               )
 
-              , _react2.default.createElement('div', { className: "field", style: { marginBottom: 14 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 870}}
-                , _react2.default.createElement('label', { htmlFor: "f-summary", __self: this, __source: {fileName: _jsxFileName, lineNumber: 871}}, "Short Excerpt (optional)"  )
+              , _react2.default.createElement('div', { className: "field", style: { marginBottom: 14 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 889}}
+                , _react2.default.createElement('label', { htmlFor: "f-summary", __self: this, __source: {fileName: _jsxFileName, lineNumber: 890}}, "Short Excerpt (optional)"  )
                 , _react2.default.createElement('input', {
                   id: "f-summary",
                   value: form.summary,
                   onChange: (e) => setForm({ ...form, summary: e.target.value }),
-                  placeholder: "One-sentence preview shown on the home page"      , __self: this, __source: {fileName: _jsxFileName, lineNumber: 872}}
+                  placeholder: "One-sentence preview shown on the home page"      , __self: this, __source: {fileName: _jsxFileName, lineNumber: 891}}
                 )
               )
 
-              , _react2.default.createElement('div', { className: "field", style: { marginBottom: 20 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 880}}
-                , _react2.default.createElement('label', { htmlFor: "f-content", __self: this, __source: {fileName: _jsxFileName, lineNumber: 881}}, "Story Content *"  )
+              , _react2.default.createElement('div', { className: "field", style: { marginBottom: 20 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 899}}
+                , _react2.default.createElement('label', { htmlFor: "f-content", __self: this, __source: {fileName: _jsxFileName, lineNumber: 900}}, "Story Content *"  )
                 , _react2.default.createElement('textarea', {
                   id: "f-content",
                   value: form.content,
                   onChange: (e) => setForm({ ...form, content: e.target.value }),
                   placeholder: "Write your album review, concert diary, or lore notes…"        ,
-                  required: true, __self: this, __source: {fileName: _jsxFileName, lineNumber: 882}}
+                  required: true, __self: this, __source: {fileName: _jsxFileName, lineNumber: 901}}
                 )
               )
 
-              , _react2.default.createElement('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 891}}
-                , _react2.default.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: 10 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 892}}
+              , _react2.default.createElement('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 910}}
+                , _react2.default.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: 10 }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 911}}
                   , _react2.default.createElement('img', {
                     src: getCoverForPost(form),
                     alt: "Selected era cover preview"   ,
-                    style: { width: 48, height: 48, borderRadius: 8, objectFit: 'cover', border: '1px solid var(--line)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 893}}
+                    style: { width: 48, height: 48, borderRadius: 8, objectFit: 'cover', border: '1px solid var(--line)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 912}}
                   )
-                  , _react2.default.createElement('span', { style: { fontFamily: 'var(--mono)', fontSize: '0.74rem', color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 898}}, "Cover preview: "
+                  , _react2.default.createElement('span', { style: { fontFamily: 'var(--mono)', fontSize: '0.74rem', color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 917}}, "Cover preview: "
                       , form.era
                   )
                 )
-                , _react2.default.createElement('button', { type: "submit", className: "btn sage" , __self: this, __source: {fileName: _jsxFileName, lineNumber: 902}}
+                , _react2.default.createElement('button', { type: "submit", className: "btn sage" , __self: this, __source: {fileName: _jsxFileName, lineNumber: 921}}
                   , editingId ? 'Save Changes' : 'Publish Story'
                 )
               )
@@ -34698,61 +34717,61 @@ function parseRoute() {
 
       /* ==================== PAGE 5: ABOUT / JOURNAL KEEPSAKES ==================== */
       , route.page === 'about' && (
-        _react2.default.createElement('main', { className: "container", __self: this, __source: {fileName: _jsxFileName, lineNumber: 913}}
-          , _react2.default.createElement('div', { className: "about-grid", __self: this, __source: {fileName: _jsxFileName, lineNumber: 914}}
-            , _react2.default.createElement('div', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 915}}
-              , _react2.default.createElement('div', { className: "gingham-card", __self: this, __source: {fileName: _jsxFileName, lineNumber: 916}}
-                , _react2.default.createElement('p', { style: { margin: 0, fontFamily: 'var(--mono)', fontSize: '0.7rem', letterSpacing: '0.16em' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 917}}, "ENGENE ARCHIVE"
+        _react2.default.createElement('main', { className: "container", __self: this, __source: {fileName: _jsxFileName, lineNumber: 932}}
+          , _react2.default.createElement('div', { className: "about-grid", __self: this, __source: {fileName: _jsxFileName, lineNumber: 933}}
+            , _react2.default.createElement('div', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 934}}
+              , _react2.default.createElement('div', { className: "gingham-card", __self: this, __source: {fileName: _jsxFileName, lineNumber: 935}}
+                , _react2.default.createElement('p', { style: { margin: 0, fontFamily: 'var(--mono)', fontSize: '0.7rem', letterSpacing: '0.16em' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 936}}, "ENGENE ARCHIVE"
 
                 )
-                , _react2.default.createElement('h2', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 920}}, "Enhypen Journal" )
-                , _react2.default.createElement('p', { style: { margin: 0, letterSpacing: '0.28em', fontSize: '0.95rem' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 921}}, "2 0 2 6"   )
+                , _react2.default.createElement('h2', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 939}}, "Enhypen Journal" )
+                , _react2.default.createElement('p', { style: { margin: 0, letterSpacing: '0.28em', fontSize: '0.95rem' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 940}}, "2 0 2 6"   )
               )
 
-              , _react2.default.createElement('figure', { className: "hero-polaroid", style: { transform: 'rotate(-1.2deg)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 924}}
-                , _react2.default.createElement('img', { src: "./enhypen-polaroid.jpg", alt: "ENHYPEN OT7 group polaroid"   , __self: this, __source: {fileName: _jsxFileName, lineNumber: 925}} )
-                , _react2.default.createElement('figcaption', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 926}}, "ot7 · enhypen ♡"   )
+              , _react2.default.createElement('figure', { className: "hero-polaroid", style: { transform: 'rotate(-1.2deg)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 943}}
+                , _react2.default.createElement('img', { src: "./enhypen-polaroid.jpg", alt: "ENHYPEN OT7 group polaroid"   , __self: this, __source: {fileName: _jsxFileName, lineNumber: 944}} )
+                , _react2.default.createElement('figcaption', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 945}}, "ot7 · enhypen ♡"   )
               )
             )
 
-            , _react2.default.createElement('div', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 930}}
-              , _react2.default.createElement('div', { className: "info-card", __self: this, __source: {fileName: _jsxFileName, lineNumber: 931}}
-                , _react2.default.createElement('p', { className: "kicker", __self: this, __source: {fileName: _jsxFileName, lineNumber: 932}}, "Journal Info" )
-                , _react2.default.createElement('div', { className: "owner-row", __self: this, __source: {fileName: _jsxFileName, lineNumber: 933}}
-                  , _react2.default.createElement('span', { style: { color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 934}}, "This journal belongs to:"   )
-                  , _react2.default.createElement('span', { className: "owner-name", __self: this, __source: {fileName: _jsxFileName, lineNumber: 935}}, "Aaditi")
+            , _react2.default.createElement('div', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 949}}
+              , _react2.default.createElement('div', { className: "info-card", __self: this, __source: {fileName: _jsxFileName, lineNumber: 950}}
+                , _react2.default.createElement('p', { className: "kicker", __self: this, __source: {fileName: _jsxFileName, lineNumber: 951}}, "Journal Info" )
+                , _react2.default.createElement('div', { className: "owner-row", __self: this, __source: {fileName: _jsxFileName, lineNumber: 952}}
+                  , _react2.default.createElement('span', { style: { color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 953}}, "This journal belongs to:"   )
+                  , _react2.default.createElement('span', { className: "owner-name", __self: this, __source: {fileName: _jsxFileName, lineNumber: 954}}, "Aaditi")
                 )
-                , _react2.default.createElement('div', { className: "owner-row", __self: this, __source: {fileName: _jsxFileName, lineNumber: 937}}
-                  , _react2.default.createElement('span', { style: { color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 938}}, "Theme:")
-                  , _react2.default.createElement('span', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 939}}, "ENHYPEN Eras & Tour Diary"    )
+                , _react2.default.createElement('div', { className: "owner-row", __self: this, __source: {fileName: _jsxFileName, lineNumber: 956}}
+                  , _react2.default.createElement('span', { style: { color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 957}}, "Theme:")
+                  , _react2.default.createElement('span', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 958}}, "ENHYPEN Eras & Tour Diary"    )
                 )
-                , _react2.default.createElement('div', { className: "owner-row", __self: this, __source: {fileName: _jsxFileName, lineNumber: 941}}
-                  , _react2.default.createElement('span', { style: { color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 942}}, "Published stories / likes:"   )
-                  , _react2.default.createElement('span', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 943}}, posts.length, " stories · ♥ "    , totalLikes)
+                , _react2.default.createElement('div', { className: "owner-row", __self: this, __source: {fileName: _jsxFileName, lineNumber: 960}}
+                  , _react2.default.createElement('span', { style: { color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 961}}, "Published stories / likes:"   )
+                  , _react2.default.createElement('span', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 962}}, posts.length, " stories · ♥ "    , totalLikes)
                 )
-                , _react2.default.createElement('div', { className: "owner-row", __self: this, __source: {fileName: _jsxFileName, lineNumber: 945}}
-                  , _react2.default.createElement('span', { style: { color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 946}}, "Storage:")
-                  , _react2.default.createElement('span', { style: { fontFamily: 'var(--mono)', fontSize: '0.8rem' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 947}}
+                , _react2.default.createElement('div', { className: "owner-row", __self: this, __source: {fileName: _jsxFileName, lineNumber: 964}}
+                  , _react2.default.createElement('span', { style: { color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 965}}, "Storage:")
+                  , _react2.default.createElement('span', { style: { fontFamily: 'var(--mono)', fontSize: '0.8rem' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 966}}
                     , backend.mode === 'express' ? 'Express API + posts.json' : 'Browser localStorage'
                   )
                 )
               )
 
-              , _react2.default.createElement('div', { className: "info-card", __self: this, __source: {fileName: _jsxFileName, lineNumber: 953}}
-                , _react2.default.createElement('p', { className: "kicker", __self: this, __source: {fileName: _jsxFileName, lineNumber: 954}}, "Members")
-                , _react2.default.createElement('div', { className: "member-list", __self: this, __source: {fileName: _jsxFileName, lineNumber: 955}}
+              , _react2.default.createElement('div', { className: "info-card", __self: this, __source: {fileName: _jsxFileName, lineNumber: 972}}
+                , _react2.default.createElement('p', { className: "kicker", __self: this, __source: {fileName: _jsxFileName, lineNumber: 973}}, "Members")
+                , _react2.default.createElement('div', { className: "member-list", __self: this, __source: {fileName: _jsxFileName, lineNumber: 974}}
                   , MEMBERS.map((m) => (
-                    _react2.default.createElement('span', { key: m, className: "member-pill", __self: this, __source: {fileName: _jsxFileName, lineNumber: 957}}, m)
+                    _react2.default.createElement('span', { key: m, className: "member-pill", __self: this, __source: {fileName: _jsxFileName, lineNumber: 976}}, m)
                   ))
                 )
               )
 
-              , _react2.default.createElement('div', { className: "info-card", __self: this, __source: {fileName: _jsxFileName, lineNumber: 962}}
-                , _react2.default.createElement('p', { className: "kicker", __self: this, __source: {fileName: _jsxFileName, lineNumber: 963}}, "Demo Controls" )
-                , _react2.default.createElement('p', { style: { marginTop: 0, color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 964}}, "Want to restore the four starter ENHYPEN stories? This resets "
-                            , _react2.default.createElement('code', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 965}}, "posts.json"), " (or local preview storage)."
+              , _react2.default.createElement('div', { className: "info-card", __self: this, __source: {fileName: _jsxFileName, lineNumber: 981}}
+                , _react2.default.createElement('p', { className: "kicker", __self: this, __source: {fileName: _jsxFileName, lineNumber: 982}}, "Demo Controls" )
+                , _react2.default.createElement('p', { style: { marginTop: 0, color: 'var(--muted)' }, __self: this, __source: {fileName: _jsxFileName, lineNumber: 983}}, "Want to restore the four starter ENHYPEN stories? This resets "
+                            , _react2.default.createElement('code', {__self: this, __source: {fileName: _jsxFileName, lineNumber: 984}}, "posts.json"), " (or local preview storage)."
                 )
-                , _react2.default.createElement('button', { type: "button", className: "btn ghost sm"  , onClick: handleReset, __self: this, __source: {fileName: _jsxFileName, lineNumber: 967}}, "Reset starter stories"
+                , _react2.default.createElement('button', { type: "button", className: "btn ghost sm"  , onClick: handleReset, __self: this, __source: {fileName: _jsxFileName, lineNumber: 986}}, "Reset starter stories"
 
                 )
               )
@@ -34761,7 +34780,7 @@ function parseRoute() {
         )
       )
 
-      , _react2.default.createElement('footer', { className: "site-footer", __self: this, __source: {fileName: _jsxFileName, lineNumber: 976}}, "ENHYPEN Digital Journal · Week 15 Capstone (React + Express + posts.json) · Built by Aaditi"
+      , _react2.default.createElement('footer', { className: "site-footer", __self: this, __source: {fileName: _jsxFileName, lineNumber: 995}}, "ENHYPEN Digital Journal · Week 15 Capstone (React + Express + posts.json) · Built by Aaditi"
 
       )
     )

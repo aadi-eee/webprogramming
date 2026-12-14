@@ -741,8 +741,27 @@ export default function App() {
 
           {feedError && <div className="error-box">{feedError}</div>}
 
-          {feedLoading && releases.length === 0 ? (
-            <div className="empty-box">Fetching latest ENHYPEN tracks…</div>
+          {feedLoading ? (
+            <>
+              <div className="loading-banner" role="status" aria-live="polite">
+                <p className="loading-banner-title">✦ Tuning into ENHYPEN&rsquo;s discography… ♡</p>
+                <p className="loading-banner-sub">
+                  Fetching official album covers &amp; 30-second previews from iTunes — just a sec!
+                </p>
+              </div>
+              <div className="releases-grid" aria-hidden="true">
+                {[1, 2, 3].map((n) => (
+                  <div key={n} className="skeleton-tile">
+                    <div className="skeleton-box" style={{ width: 68, height: 68, flex: 'none' }} />
+                    <div style={{ flex: 1, display: 'grid', gap: 8 }}>
+                      <div className="skeleton-box" style={{ height: 16, width: '75%' }} />
+                      <div className="skeleton-box" style={{ height: 12, width: '55%' }} />
+                      <div className="skeleton-box" style={{ height: 10, width: '35%' }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
           ) : releases.length === 0 ? (
             <div className="empty-box">No matching tracks found. Try clicking All.</div>
           ) : (
