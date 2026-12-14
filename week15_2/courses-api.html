@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gachon Courses REST API · Week 15_2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+  <nav class="topbar" aria-label="Page navigation">
+    <div class="topbar-links">
+      <a class="btn pill" href="week15_2.html">← Back to Week 15_2</a>
+      <a class="btn pill" href="https://aadi-eee.github.io/webprogramming/">All weeks</a>
+    </div>
+    <a class="btn" href="courses-api/server.js">Open server.js ↗</a>
+  </nav>
+
+  <header class="hero">
+    <span class="badge">Week 15_2 · Practice Challenge</span>
+    <h1>Courses <em>REST API</em></h1>
+    <p class="lead">An Express.js API for managing Gachon University courses: filter by department, inspect by code, create with validation, patch fields, and delete records — wired to a live browser workbench.</p>
+  </header>
+
+  <section class="block" aria-labelledby="workbench-heading">
+    <h2 id="workbench-heading">Live API Workbench</h2>
+
+    <div class="status-strip">
+      <div class="status-pill" role="status" aria-live="polite">
+        <span class="dot sim" id="conn-dot" aria-hidden="true"></span>
+        <span id="conn-text">Checking http://localhost:3000…</span>
+      </div>
+      <div class="row">
+        <button type="button" class="btn pill sm" id="btn-reconnect">Check localhost:3000</button>
+        <button type="button" class="btn pill sm" id="btn-reset">Reset sample courses</button>
+      </div>
+    </div>
+
+    <div class="workbench">
+      <!-- Left: Visual Course Catalog + Forms -->
+      <div class="panel">
+        <div class="catalog-toolbar">
+          <h3 style="margin:0">Gachon Course Catalog</h3>
+          <div class="row" id="dept-filters" role="group" aria-label="Filter by department">
+            <button type="button" class="btn pill sm" data-dept="" aria-pressed="true">All</button>
+            <button type="button" class="btn pill sm" data-dept="CS" aria-pressed="false">CS</button>
+            <button type="button" class="btn pill sm" data-dept="MATH" aria-pressed="false">MATH</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:14px">
+          <label for="lookup-code">Quick lookup by code (<code>GET /api/courses/:code</code>)</label>
+          <div class="input-inline">
+            <input class="input" id="lookup-code" type="text" placeholder="Enter code e.g. CS101" style="flex:1;min-width:160px">
+            <button type="button" class="btn pill sm" id="btn-lookup">Fetch one</button>
+          </div>
+        </div>
+
+        <div class="course-list" id="course-list" aria-live="polite">
+          <div class="empty-note">Loading courses…</div>
+        </div>
+
+        <div class="demo" style="margin-bottom:0">
+          <p class="demo-title">Add a course · POST /api/courses</p>
+          <form id="add-form">
+            <div class="field-grid">
+              <div class="field">
+                <label for="add-code">code *</label>
+                <input class="input" id="add-code" type="text" placeholder="CS302">
+              </div>
+              <div class="field">
+                <label for="add-name">name *</label>
+                <input class="input" id="add-name" type="text" placeholder="Operating Systems">
+              </div>
+              <div class="field">
+                <label for="add-credits">credits *</label>
+                <input class="input" id="add-credits" type="number" min="1" max="6" value="3">
+              </div>
+              <div class="field">
+                <label for="add-dept">dept</label>
+                <input class="input" id="add-dept" type="text" placeholder="CS">
+              </div>
+              <div class="field">
+                <label for="add-instructor">instructor</label>
+                <input class="input" id="add-instructor" type="text" placeholder="Dr. Lee">
+              </div>
+            </div>
+            <div class="row">
+              <button type="submit" class="btn sm">Create course (POST)</button>
+              <button type="button" class="btn pill sm" id="btn-test-400">Send missing credits (400)</button>
+              <button type="button" class="btn pill sm" id="btn-test-409">Send duplicate CS101 (409)</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: HTTP Inspector + Endpoint Quick Triggers -->
+      <div class="panel">
+        <div class="inspector-head">
+          <h3 style="margin:0">HTTP Inspector</h3>
+          <span class="http-badge http-ok" id="http-status">Ready</span>
+        </div>
+        <p style="margin:0 0 12px;color:var(--muted)">Every action on the left sends a real <code>fetch()</code> to Express (or the matching local router when offline) and prints the raw exchange here.</p>
+
+        <div class="demo" style="margin-top:0">
+          <p class="demo-title">Try preset requests</p>
+          <div class="row">
+            <button type="button" class="btn pill sm" data-preset="all"><span class="method-pill">GET</span>/api/courses</button>
+            <button type="button" class="btn pill sm" data-preset="cs"><span class="method-pill">GET</span>?dept=CS</button>
+            <button type="button" class="btn pill sm" data-preset="one"><span class="method-pill">GET</span>/CS101</button>
+            <button type="button" class="btn pill sm" data-preset="missing"><span class="method-pill">GET</span>/ZZ999 (404)</button>
+          </div>
+        </div>
+
+        <div class="out" id="http-log" aria-live="polite" style="min-height:240px">Waiting for first request…</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="flow-heading">
+    <h2 id="flow-heading">How a Request Flows Through Express</h2>
+    <div class="panel">
+      <div class="flow">
+        <div class="flow-box">
+          <span class="eyebrow">1 · Client</span>
+          <h3>Browser UI / curl</h3>
+          <p>Sends JSON requests with <code>fetch()</code> to <code>/api/courses</code> using <code>GET</code>, <code>POST</code>, <code>PATCH</code>, or <code>DELETE</code>.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→<br>HTTP JSON</div>
+        <div class="flow-box">
+          <span class="eyebrow">2 · Middleware</span>
+          <h3>CORS, Logger &amp; Parser</h3>
+          <p>Logs method &amp; status, calls <code>next()</code>, and runs <code>express.json()</code> before any route reads <code>req.body</code>.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→<br>req.params / body</div>
+        <div class="flow-box">
+          <span class="eyebrow">3 · Router &amp; Store</span>
+          <h3>Validation &amp; Courses Array</h3>
+          <p>Checks required fields, enforces unique course codes (<code>409</code>), updates fields, and returns JSON with exact status codes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="routes-heading">
+    <h2 id="routes-heading">Endpoints &amp; curl Examples</h2>
+    <div class="panel">
+      <div class="table-wrap">
+        <table class="route-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Route</th>
+              <th>Status Codes</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="method-pill">GET</span></td>
+              <td><code>/api/courses</code></td>
+              <td><code>200</code></td>
+              <td>Returns all courses; add <code>?dept=CS</code> to filter case-insensitively.</td>
+            </tr>
+            <tr>
+              <td><span class="method-pill">GET</span></td>
+              <td><code>/api/courses/:code</code></td>
+              <td><code>200</code>, <code>404</code></td>
+              <td>Finds one course by <code>req.params.code</code> (e.g. <code>CS101</code>).</td>
+            </tr>
+            <tr>
+              <td><span class="method-pill">POST</span></td>
+              <td><code>/api/courses</code></td>
+              <td><code>201</code>, <code>400</code>, <code>409</code></td>
+              <td>Validates <code>code</code>, <code>name</code>, and positive numeric <code>credits</code>; rejects duplicates with <code>409</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="method-pill">PATCH</span></td>
+              <td><code>/api/courses/:code</code></td>
+              <td><code>200</code>, <code>400</code>, <code>404</code></td>
+              <td>Updates editable fields (<code>name</code>, <code>credits</code>, <code>dept</code>, <code>instructor</code>) while keeping <code>code</code> immutable.</td>
+            </tr>
+            <tr>
+              <td><span class="method-pill">DELETE</span></td>
+              <td><code>/api/courses/:code</code></td>
+              <td><code>200</code>, <code>404</code></td>
+              <td>Removes the matching course and returns the deleted object.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="demo" style="margin-bottom:0">
+        <p class="demo-title">Terminal curl commands</p>
+        <div class="row" id="curl-tabs" role="group" aria-label="Select curl example">
+          <button type="button" class="btn pill sm" data-curl="getAll" aria-pressed="true">GET all / filter</button>
+          <button type="button" class="btn pill sm" data-curl="getOne" aria-pressed="false">GET by code</button>
+          <button type="button" class="btn pill sm" data-curl="post" aria-pressed="false">POST create</button>
+          <button type="button" class="btn pill sm" data-curl="patch" aria-pressed="false">PATCH update</button>
+          <button type="button" class="btn pill sm" data-curl="del" aria-pressed="false">DELETE course</button>
+        </div>
+        <pre id="curl-code" style="margin-bottom:0"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Implementation Notes</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h3>Middleware ordering</h3>
+          <p>CORS headers, the request logger (which always calls <code>next()</code>), and <code>app.use(express.json())</code> are mounted at the top of <code>server.js</code> before any route handler, ensuring <code>req.body</code> is always parsed.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h3>Strict validation &amp; HTTP status codes</h3>
+          <p><code>POST /api/courses</code> verifies that <code>code</code>, <code>name</code>, and <code>credits</code> are present and that <code>credits</code> is a positive number (<code>400</code> otherwise), while duplicate course codes return <code>409 Conflict</code>.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h3>Case-insensitive lookups &amp; protected primary key</h3>
+          <p>Searching by <code>:code</code> or <code>?dept=</code> normalizes letter case, and <code>PATCH /api/courses/:code</code> strips <code>code</code> from <code>req.body</code> before merging updates so a course's identifier cannot be overwritten.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">4</span>
+        <div>
+          <h3>Local Express + offline browser parity</h3>
+          <p>When you run <code>npm start</code> in <code>courses-api/</code>, Express serves this page on <code>http://localhost:3000</code> and handles all requests directly; on static hosts like GitHub Pages, the workbench mirrors the exact same route rules locally.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="code-heading">
+    <h2 id="code-heading">Project Files</h2>
+    <div class="panel">
+      <div class="tab-bar" role="tablist" aria-label="Course API source files">
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-server" aria-selected="true" aria-controls="pane-server">courses-api/server.js</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-pkg" aria-selected="false" aria-controls="pane-pkg" tabindex="-1">courses-api/package.json</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-readme" aria-selected="false" aria-controls="pane-readme" tabindex="-1">courses-api/README.md</button>
+      </div>
+
+      <div class="tab-pane" id="pane-server" role="tabpanel" aria-labelledby="tab-btn-server">
+        <div class="code-head">
+          <span>courses-api/server.js</span>
+          <span>Express REST API · CORS + Logger + 5 CRUD Routes</span>
+        </div>
+        <pre><code data-src="src-server"></code></pre>
+      </div>
+
+      <div class="tab-pane" id="pane-pkg" role="tabpanel" aria-labelledby="tab-btn-pkg" hidden>
+        <div class="code-head">
+          <span>courses-api/package.json</span>
+          <span>Dependencies &amp; start script</span>
+        </div>
+        <pre><code data-src="src-pkg"></code></pre>
+      </div>
+
+      <div class="tab-pane" id="pane-readme" role="tabpanel" aria-labelledby="tab-btn-readme" hidden>
+        <div class="code-head">
+          <span>courses-api/README.md</span>
+          <span>Quick start &amp; endpoint summary</span>
+        </div>
+        <pre><code data-src="src-readme"></code></pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script type="text/plain" id="src-server">
+const path = require('path');
+const express = require('express');
+
+const app = express();
+
+// 1. CORS + Private Network Access headers so file:// or GitHub Pages can call localhost:3000
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Private-Network', 'true');
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+  next();
+});
+
+// 2. Request logger middleware (calls next() so requests continue!)
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on('finish', () => {
+    console.log(`${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - start}ms)`);
+  });
+  next();
+});
+
+// 3. Body parser MUST come before routes that read req.body
+app.use(express.json());
+
+// Initial seed data for Gachon University courses
+const INITIAL_COURSES = [
+  { code: 'CS101', name: 'Introduction to Computer Science', credits: 3, dept: 'CS', instructor: 'Dr. Toshpulatov' },
+  { code: 'CS201', name: 'Data Structures', credits: 3, dept: 'CS', instructor: 'Dr. Kim' },
+  { code: 'CS305', name: 'Web Programming', credits: 3, dept: 'CS', instructor: 'Dr. Toshpulatov' },
+  { code: 'MA101', name: 'Calculus I', credits: 3, dept: 'MATH', instructor: 'Dr. Park' },
+];
+
+let courses = INITIAL_COURSES.map((c) => ({ ...c }));
+
+// Health check
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', service: 'gachon-courses-api', count: courses.length });
+});
+
+// Reset demo data back to the initial list
+app.post('/api/courses/reset', (req, res) => {
+  courses = INITIAL_COURSES.map((c) => ({ ...c }));
+  res.json({ message: 'Courses reset to defaults', courses });
+});
+
+// 1. GET /api/courses (optional ?dept=CS filter)
+app.get('/api/courses', (req, res) => {
+  const { dept } = req.query;
+  if (dept) {
+    const filtered = courses.filter(
+      (c) => c.dept && c.dept.toLowerCase() === String(dept).trim().toLowerCase()
+    );
+    return res.json(filtered);
+  }
+  res.json(courses);
+});
+
+// 2. GET /api/courses/:code
+app.get('/api/courses/:code', (req, res) => {
+  const course = courses.find((c) => c.code.toLowerCase() === req.params.code.toLowerCase());
+  if (!course) {
+    return res.status(404).json({ error: `Course ${req.params.code} not found` });
+  }
+  res.json(course);
+});
+
+// 3. POST /api/courses (code, name, credits required)
+app.post('/api/courses', (req, res) => {
+  const body = req.body || {};
+  const missing = ['code', 'name', 'credits'].filter(
+    (field) => body[field] === undefined || body[field] === null || String(body[field]).trim() === ''
+  );
+  if (missing.length) {
+    return res.status(400).json({ error: `Missing required field(s): ${missing.join(', ')}` });
+  }
+
+  const credits = Number(body.credits);
+  if (!Number.isFinite(credits) || credits <= 0) {
+    return res.status(400).json({ error: 'credits must be a positive number' });
+  }
+
+  const code = String(body.code).trim().toUpperCase();
+  if (courses.some((c) => c.code.toLowerCase() === code.toLowerCase())) {
+    return res.status(409).json({ error: `Course ${code} already exists` });
+  }
+
+  const course = {
+    code,
+    name: String(body.name).trim(),
+    credits,
+    dept: body.dept ? String(body.dept).trim().toUpperCase() : '',
+    instructor: body.instructor ? String(body.instructor).trim() : '',
+  };
+  courses.push(course);
+  res.status(201).json(course);
+});
+
+// 4. PATCH /api/courses/:code (update fields; code itself cannot be changed)
+app.patch('/api/courses/:code', (req, res) => {
+  const course = courses.find((c) => c.code.toLowerCase() === req.params.code.toLowerCase());
+  if (!course) {
+    return res.status(404).json({ error: `Course ${req.params.code} not found` });
+  }
+
+  const { code, ...updates } = req.body || {};
+  if (updates.name !== undefined && String(updates.name).trim() === '') {
+    return res.status(400).json({ error: 'name cannot be empty' });
+  }
+  if (updates.credits !== undefined) {
+    const credits = Number(updates.credits);
+    if (!Number.isFinite(credits) || credits <= 0) {
+      return res.status(400).json({ error: 'credits must be a positive number' });
+    }
+    updates.credits = credits;
+  }
+  if (updates.name !== undefined) updates.name = String(updates.name).trim();
+  if (updates.dept !== undefined) updates.dept = String(updates.dept).trim().toUpperCase();
+  if (updates.instructor !== undefined) updates.instructor = String(updates.instructor).trim();
+
+  Object.assign(course, updates);
+  res.json(course);
+});
+
+// 5. DELETE /api/courses/:code
+app.delete('/api/courses/:code', (req, res) => {
+  const index = courses.findIndex((c) => c.code.toLowerCase() === req.params.code.toLowerCase());
+  if (index === -1) {
+    return res.status(404).json({ error: `Course ${req.params.code} not found` });
+  }
+  const [removed] = courses.splice(index, 1);
+  res.json({ message: 'Course deleted', course: removed });
+});
+
+// Serve the static week15_2 pages when running locally so http://localhost:3000 shows the interactive UI
+const webRoot = path.join(__dirname, '..');
+app.get('/', (req, res) => {
+  res.sendFile(path.join(webRoot, 'courses-api.html'));
+});
+app.use(express.static(webRoot));
+
+// JSON 404 for unknown /api routes
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: `Route ${req.method} ${req.originalUrl} not found` });
+});
+
+// Error-handling middleware (catches malformed JSON bodies or unexpected errors)
+app.use((err, req, res, next) => {
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Invalid JSON in request body' });
+  }
+  console.error(err);
+  res.status(500).json({ error: 'Internal server error' });
+});
+
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`Courses API running at http://localhost:${PORT}`);
+    console.log(`Interactive UI:      http://localhost:${PORT}/courses-api.html`);
+  });
+}
+
+module.exports = app;
+</script>
+
+<script type="text/plain" id="src-pkg">
+{
+  "name": "courses-api",
+  "version": "1.0.0",
+  "description": "Courses REST API for Gachon University (Express.js)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
+</script>
+
+<script type="text/plain" id="src-readme">
+# Courses REST API (Gachon University)
+
+```bash
+npm install
+npm start        # http://localhost:3000
+```
+
+| Method | Route | What it does |
+|---|---|---|
+| GET | /api/health | Health check and course count |
+| GET | /api/courses | Return all courses (supports `?dept=CS`) |
+| GET | /api/courses/:code | Return one course by code (`404` if missing) |
+| POST | /api/courses | Create a course (`code`, `name`, `credits` required -> `400` / `409` / `201`) |
+| PATCH | /api/courses/:code | Update course fields (`code` cannot change) |
+| DELETE | /api/courses/:code | Delete a course (`404` if missing) |
+| POST | /api/courses/reset | Restore the initial sample courses |
+</script>
+
+<script>
+// -------- Workbench Client + Offline Express Simulator --------
+(function () {
+  const SEED = [
+    { code: 'CS101', name: 'Introduction to Computer Science', credits: 3, dept: 'CS', instructor: 'Dr. Toshpulatov' },
+    { code: 'CS201', name: 'Data Structures', credits: 3, dept: 'CS', instructor: 'Dr. Kim' },
+    { code: 'CS305', name: 'Web Programming', credits: 3, dept: 'CS', instructor: 'Dr. Toshpulatov' },
+    { code: 'MA101', name: 'Calculus I', credits: 3, dept: 'MATH', instructor: 'Dr. Park' }
+  ];
+
+  let localDb = SEED.map((c) => ({ ...c }));
+  let apiBase = null; // e.g. '' if served by Express, 'http://localhost:3000' if reachable, or null for simulator
+  let activeDept = '';
+  let editingCode = null;
+
+  const connDot = document.getElementById('conn-dot');
+  const connText = document.getElementById('conn-text');
+  const btnReconnect = document.getElementById('btn-reconnect');
+  const btnReset = document.getElementById('btn-reset');
+  const courseList = document.getElementById('course-list');
+  const httpStatus = document.getElementById('http-status');
+  const httpLog = document.getElementById('http-log');
+  const deptFilters = document.getElementById('dept-filters');
+
+  function setStatusMessage(mode, text) {
+    connDot.className = 'dot ' + (mode === 'live' ? 'live' : 'sim');
+    connText.textContent = text;
+  }
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Mirrors courses-api/server.js identically when Express isn't running locally
+  function simulateExpress(method, path, body) {
+    const [pathname, queryStr = ''] = path.split('?');
+    const query = Object.fromEntries(new URLSearchParams(queryStr));
+
+    if (method === 'POST' && pathname === '/api/courses/reset') {
+      localDb = SEED.map((c) => ({ ...c }));
+      return { status: 200, data: { message: 'Courses reset to defaults', courses: localDb } };
+    }
+
+    if (method === 'GET' && pathname === '/api/courses') {
+      const list = query.dept
+        ? localDb.filter((c) => c.dept && c.dept.toLowerCase() === query.dept.trim().toLowerCase())
+        : localDb;
+      return { status: 200, data: list.map((c) => ({ ...c })) };
+    }
+
+    const codeMatch = pathname.match(/^\/api\/courses\/([^/]+)$/);
+    if (method === 'GET' && codeMatch) {
+      const code = decodeURIComponent(codeMatch[1]);
+      const found = localDb.find((c) => c.code.toLowerCase() === code.toLowerCase());
+      if (!found) return { status: 404, data: { error: `Course ${code} not found` } };
+      return { status: 200, data: { ...found } };
+    }
+
+    if (method === 'POST' && pathname === '/api/courses') {
+      const b = body || {};
+      const missing = ['code', 'name', 'credits'].filter(
+        (f) => b[f] === undefined || b[f] === null || String(b[f]).trim() === ''
+      );
+      if (missing.length) {
+        return { status: 400, data: { error: `Missing required field(s): ${missing.join(', ')}` } };
+      }
+      const credits = Number(b.credits);
+      if (!Number.isFinite(credits) || credits <= 0) {
+        return { status: 400, data: { error: 'credits must be a positive number' } };
+      }
+      const code = String(b.code).trim().toUpperCase();
+      if (localDb.some((c) => c.code.toLowerCase() === code.toLowerCase())) {
+        return { status: 409, data: { error: `Course ${code} already exists` } };
+      }
+      const course = {
+        code,
+        name: String(b.name).trim(),
+        credits,
+        dept: b.dept ? String(b.dept).trim().toUpperCase() : '',
+        instructor: b.instructor ? String(b.instructor).trim() : ''
+      };
+      localDb.push(course);
+      return { status: 201, data: { ...course } };
+    }
+
+    if (method === 'PATCH' && codeMatch) {
+      const code = decodeURIComponent(codeMatch[1]);
+      const course = localDb.find((c) => c.code.toLowerCase() === code.toLowerCase());
+      if (!course) return { status: 404, data: { error: `Course ${code} not found` } };
+
+      const { code: _ignored, ...updates } = body || {};
+      if (updates.name !== undefined && String(updates.name).trim() === '') {
+        return { status: 400, data: { error: 'name cannot be empty' } };
+      }
+      if (updates.credits !== undefined) {
+        const credits = Number(updates.credits);
+        if (!Number.isFinite(credits) || credits <= 0) {
+          return { status: 400, data: { error: 'credits must be a positive number' } };
+        }
+        updates.credits = credits;
+      }
+      if (updates.name !== undefined) updates.name = String(updates.name).trim();
+      if (updates.dept !== undefined) updates.dept = String(updates.dept).trim().toUpperCase();
+      if (updates.instructor !== undefined) updates.instructor = String(updates.instructor).trim();
+
+      Object.assign(course, updates);
+      return { status: 200, data: { ...course } };
+    }
+
+    if (method === 'DELETE' && codeMatch) {
+      const code = decodeURIComponent(codeMatch[1]);
+      const idx = localDb.findIndex((c) => c.code.toLowerCase() === code.toLowerCase());
+      if (idx === -1) return { status: 404, data: { error: `Course ${code} not found` } };
+      const [removed] = localDb.splice(idx, 1);
+      return { status: 200, data: { message: 'Course deleted', course: removed } };
+    }
+
+    return { status: 404, data: { error: `Route ${method} ${pathname} not found` } };
+  }
+
+  async function apiCall(method, path, body) {
+    const started = performance.now();
+    let status = 200;
+    let data = null;
+    let modeLabel = 'In-browser Express router';
+
+    if (apiBase !== null) {
+      try {
+        const res = await fetch(apiBase + path, {
+          method,
+          headers: body ? { 'Content-Type': 'application/json' } : undefined,
+          body: body ? JSON.stringify(body) : undefined
+        });
+        status = res.status;
+        data = await res.json();
+        modeLabel = (apiBase || location.origin) + ' (live Express)';
+      } catch (err) {
+        // Fallback to simulator if local server stopped
+        setMode(null);
+        const sim = simulateExpress(method, path, body);
+        status = sim.status;
+        data = sim.data;
+      }
+    } else {
+      const sim = simulateExpress(method, path, body);
+      status = sim.status;
+      data = sim.data;
+    }
+
+    const ms = Math.max(1, Math.round(performance.now() - started));
+    const ok = status >= 200 && status < 300;
+    httpStatus.textContent = `HTTP ${status} · ${ms} ms`;
+    httpStatus.className = 'http-badge ' + (ok ? 'http-ok' : 'http-err');
+
+    let log = `${method} ${path}\nTarget: ${modeLabel}\nStatus: ${status}\n`;
+    if (body) log += `\nRequest Body:\n${JSON.stringify(body, null, 2)}\n`;
+    log += `\nResponse JSON:\n${JSON.stringify(data, null, 2)}`;
+    httpLog.className = 'out ' + (ok ? 'ok' : 'err');
+    httpLog.textContent = log;
+
+    return { status, ok, data };
+  }
+
+  function setMode(base, customMessage) {
+    apiBase = base;
+    if (base !== null) {
+      setStatusMessage('live', customMessage || `Connected to live Express server (${base || location.origin})`);
+    } else {
+      setStatusMessage('sim', customMessage || 'Browser Simulator Mode · Run npm start in courses-api/ to connect live');
+    }
+  }
+
+  async function detectServer(userTriggered = false) {
+    btnReconnect.disabled = true;
+    btnReconnect.textContent = 'Checking…';
+    setStatusMessage('sim', 'Checking http://localhost:3000…');
+
+    const candidates = location.protocol.startsWith('http')
+      ? ['', 'http://localhost:3000']
+      : ['http://localhost:3000'];
+
+    let lastError = 'No server replied on port 3000';
+    for (const base of candidates) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 1200);
+        const res = await fetch(base + '/api/health', { signal: controller.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          const info = await res.json();
+          if (info && info.service === 'gachon-courses-api') {
+            setMode(base);
+            btnReconnect.disabled = false;
+            btnReconnect.textContent = 'Check localhost:3000';
+            await refreshCatalog(true);
+            return;
+          }
+        } else {
+          lastError = `HTTP ${res.status} from ${base || location.origin}/api/health`;
+        }
+      } catch (err) {
+        lastError = err.name === 'AbortError'
+          ? 'Timed out waiting for http://localhost:3000/api/health'
+          : (err.message || 'Connection refused');
+      }
+    }
+
+    setMode(
+      null,
+      userTriggered
+        ? 'Could not reach http://localhost:3000 (run npm start in courses-api/) · Using Browser Simulator'
+        : undefined
+    );
+    btnReconnect.disabled = false;
+    btnReconnect.textContent = 'Check localhost:3000';
+
+    if (userTriggered) {
+      await syncCatalogQuietly();
+      httpStatus.textContent = 'Offline · Simulator';
+      httpStatus.className = 'http-badge http-err';
+      httpLog.className = 'out err';
+      httpLog.textContent =
+        'GET http://localhost:3000/api/health\n' +
+        'Result: Could not reach local Express server (' + lastError + ')\n\n' +
+        'To connect live:\n' +
+        '1. Open a terminal in courses-api/\n' +
+        '2. Run: npm start\n' +
+        '3. Click "Check localhost:3000" again (or open http://localhost:3000 directly).\n\n' +
+        'Meanwhile, all catalog buttons work in Browser Simulator Mode.';
+    } else {
+      await refreshCatalog(true);
+    }
+  }
+
+  function updateDeptButtons(allCourses) {
+    const depts = Array.from(new Set(allCourses.map((c) => c.dept).filter(Boolean)));
+    const buttons = [
+      `<button type="button" class="btn pill sm" data-dept="" aria-pressed="${activeDept === ''}">All</button>`,
+      ...depts.map((d) =>
+        `<button type="button" class="btn pill sm" data-dept="${esc(d)}" aria-pressed="${activeDept === d}">${esc(d)}</button>`
+      )
+    ];
+    deptFilters.innerHTML = buttons.join('');
+    deptFilters.querySelectorAll('[data-dept]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeDept = btn.dataset.dept;
+        refreshCatalog();
+      });
+    });
+  }
+
+  function renderCourses(courses) {
+    if (!courses.length) {
+      courseList.innerHTML = '<div class="empty-note">No courses match this filter.</div>';
+      return;
+    }
+
+    courseList.innerHTML = courses.map((c) => {
+      const isEditing = editingCode === c.code;
+      return `
+        <article class="course-item">
+          <div class="course-top">
+            <div>
+              <span class="course-code">${esc(c.code)}</span>
+              ${c.dept ? `<span class="course-dept">${esc(c.dept)}</span>` : ''}
+            </div>
+            <div class="row">
+              <button type="button" class="btn pill sm" data-edit="${esc(c.code)}">${isEditing ? 'Cancel' : 'Edit (PATCH)'}</button>
+              <button type="button" class="btn danger sm" data-del="${esc(c.code)}">Delete</button>
+            </div>
+          </div>
+          <h4 class="course-title">${esc(c.name)}</h4>
+          <p class="course-meta">${esc(c.credits)} credits${c.instructor ? ' · ' + esc(c.instructor) : ''}</p>
+          ${isEditing ? `
+            <form class="course-edit" data-edit-form="${esc(c.code)}">
+              <div class="field-grid">
+                <div class="field">
+                  <label>name</label>
+                  <input class="input" name="name" value="${esc(c.name)}">
+                </div>
+                <div class="field">
+                  <label>credits</label>
+                  <input class="input" name="credits" type="number" min="1" max="6" value="${esc(c.credits)}">
+                </div>
+                <div class="field">
+                  <label>dept</label>
+                  <input class="input" name="dept" value="${esc(c.dept)}">
+                </div>
+                <div class="field">
+                  <label>instructor</label>
+                  <input class="input" name="instructor" value="${esc(c.instructor)}">
+                </div>
+              </div>
+              <button type="submit" class="btn sm">Save PATCH</button>
+            </form>
+          ` : ''}
+        </article>
+      `;
+    }).join('');
+
+    courseList.querySelectorAll('[data-edit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        editingCode = editingCode === btn.dataset.edit ? null : btn.dataset.edit;
+        renderCourses(courses);
+      });
+    });
+
+    courseList.querySelectorAll('[data-del]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.dataset.del;
+        const res = await apiCall('DELETE', `/api/courses/${encodeURIComponent(code)}`);
+        if (res.ok) await refreshCatalog(false);
+      });
+    });
+
+    courseList.querySelectorAll('[data-edit-form]').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const code = form.dataset.editForm;
+        const payload = {
+          name: form.elements.name.value,
+          credits: Number(form.elements.credits.value),
+          dept: form.elements.dept.value,
+          instructor: form.elements.instructor.value
+        };
+        const res = await apiCall('PATCH', `/api/courses/${encodeURIComponent(code)}`, payload);
+        if (res.ok) {
+          editingCode = null;
+          await refreshCatalog(false);
+        }
+      });
+    });
+  }
+
+  async function refreshCatalog(logGet = true) {
+    if (!logGet) {
+      await syncCatalogQuietly();
+      return;
+    }
+    // Always fetch unfiltered list once to keep dept pills accurate
+    const allRes = await apiCall('GET', '/api/courses');
+    if (allRes.ok) {
+      updateDeptButtons(allRes.data);
+    }
+    if (activeDept) {
+      const filteredRes = await apiCall('GET', `/api/courses?dept=${encodeURIComponent(activeDept)}`);
+      if (filteredRes.ok) renderCourses(filteredRes.data);
+    } else if (allRes.ok) {
+      renderCourses(allRes.data);
+    }
+  }
+
+  // Keep mutation log visible after refreshing the list silently
+  async function syncCatalogQuietly() {
+    let allCourses = [];
+    if (apiBase !== null) {
+      const r = await fetch(apiBase + '/api/courses');
+      allCourses = await r.json();
+    } else {
+      allCourses = simulateExpress('GET', '/api/courses').data;
+    }
+    updateDeptButtons(allCourses);
+    const visible = activeDept
+      ? allCourses.filter((c) => c.dept && c.dept.toLowerCase() === activeDept.toLowerCase())
+      : allCourses;
+    renderCourses(visible);
+  }
+
+  document.getElementById('add-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const payload = {
+      code: document.getElementById('add-code').value,
+      name: document.getElementById('add-name').value,
+      credits: document.getElementById('add-credits').value === '' ? '' : Number(document.getElementById('add-credits').value),
+      dept: document.getElementById('add-dept').value,
+      instructor: document.getElementById('add-instructor').value
+    };
+    const res = await apiCall('POST', '/api/courses', payload);
+    if (res.ok) {
+      e.target.reset();
+      document.getElementById('add-credits').value = '3';
+      await syncCatalogQuietly();
+    }
+  });
+
+  document.getElementById('btn-test-400').addEventListener('click', () => {
+    apiCall('POST', '/api/courses', { code: 'CS410', name: 'Computer Networks' });
+  });
+
+  document.getElementById('btn-test-409').addEventListener('click', () => {
+    apiCall('POST', '/api/courses', { code: 'CS101', name: 'Duplicate Course', credits: 3, dept: 'CS' });
+  });
+
+  document.getElementById('btn-lookup').addEventListener('click', () => {
+    const code = document.getElementById('lookup-code').value.trim() || 'CS101';
+    apiCall('GET', `/api/courses/${encodeURIComponent(code)}`);
+  });
+
+  document.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      if (p === 'all') apiCall('GET', '/api/courses');
+      if (p === 'cs') apiCall('GET', '/api/courses?dept=CS');
+      if (p === 'one') apiCall('GET', '/api/courses/CS101');
+      if (p === 'missing') apiCall('GET', '/api/courses/ZZ999');
+    });
+  });
+
+  btnReconnect.addEventListener('click', () => detectServer(true));
+  btnReset.addEventListener('click', async () => {
+    btnReset.disabled = true;
+    btnReset.textContent = 'Resetting…';
+    editingCode = null;
+    activeDept = '';
+    document.getElementById('lookup-code').value = '';
+    const res = await apiCall('POST', '/api/courses/reset');
+    await syncCatalogQuietly();
+    const count = res.data && Array.isArray(res.data.courses) ? res.data.courses.length : SEED.length;
+    setStatusMessage(
+      apiBase !== null ? 'live' : 'sim',
+      (apiBase !== null ? 'Live Express' : 'Browser Simulator') + ` · Restored ${count} sample courses`
+    );
+    btnReset.textContent = 'Restored ✓';
+    setTimeout(() => {
+      btnReset.textContent = 'Reset sample courses';
+      btnReset.disabled = false;
+    }, 1000);
+  });
+
+  detectServer(false);
+})();
+
+// -------- curl Examples Switcher --------
+(function () {
+  const examples = {
+    getAll:
+`# Get all courses
+curl -i http://localhost:3000/api/courses
+
+# Filter by department
+curl -i "http://localhost:3000/api/courses?dept=CS"`,
+    getOne:
+`# Fetch one course by code (case-insensitive)
+curl -i http://localhost:3000/api/courses/CS101
+
+# Missing course returns 404
+curl -i http://localhost:3000/api/courses/ZZ999`,
+    post:
+`# Create a course (201 Created)
+curl -i -X POST http://localhost:3000/api/courses \\
+  -H "Content-Type: application/json" \\
+  -d '{"code":"CS302","name":"Operating Systems","credits":3,"dept":"CS","instructor":"Dr. Lee"}'`,
+    patch:
+`# Update course fields (code stays fixed)
+curl -i -X PATCH http://localhost:3000/api/courses/CS101 \\
+  -H "Content-Type: application/json" \\
+  -d '{"credits":4,"instructor":"Dr. Kim"}'`,
+    del:
+`# Delete a course
+curl -i -X DELETE http://localhost:3000/api/courses/MA101`
+  };
+
+  const out = document.getElementById('curl-code');
+  const btns = document.querySelectorAll('#curl-tabs [data-curl]');
+  function showCurl(key) {
+    out.textContent = examples[key];
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.curl === key)));
+  }
+  btns.forEach((b) => b.addEventListener('click', () => showCurl(b.dataset.curl)));
+  showCurl('getAll');
+})();
+
+// -------- Syntax Highlighter & Tabbed Code Viewer --------
+(function () {
+  const KEYWORDS = new Set([
+    'const', 'let', 'var', 'function', 'return', 'if', 'else', 'require',
+    'module', 'exports', 'true', 'false', 'null', 'undefined', 'new'
+  ]);
+  const TOKEN = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)/g;
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function highlight(src) {
+    let out = '';
+    let last = 0;
+    let m;
+    TOKEN.lastIndex = 0;
+    while ((m = TOKEN.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      last = TOKEN.lastIndex;
+      const [tok, com, str, num, word] = m;
+      let cls = null;
+      if (com) cls = 'c-com';
+      else if (str) cls = 'c-str';
+      else if (num) cls = 'c-num';
+      else if (word) {
+        const after = src.slice(last).match(/^\s*(.)/);
+        if (KEYWORDS.has(word)) cls = 'c-kw';
+        else if (after && after[1] === '(') cls = 'c-fn';
+      }
+      out += cls ? `<span class="${cls}">${esc(tok)}</span>` : esc(tok);
+    }
+    return out + esc(src.slice(last));
+  }
+
+  document.querySelectorAll('code[data-src]').forEach((el) => {
+    const raw = document.getElementById(el.dataset.src).textContent.replace(/^\n/, '').replace(/\s+$/, '');
+    el.innerHTML = el.dataset.src === 'src-readme' ? esc(raw) : highlight(raw);
+  });
+
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab, moveFocus) {
+    tabs.forEach((t) => {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+    });
+    if (moveFocus) tab.focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab, false));
+    tab.addEventListener('keydown', (e) => {
+      const map = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+      if (!(e.key in map)) return;
+      e.preventDefault();
+      selectTab(tabs[(map[e.key] + tabs.length) % tabs.length], true);
+    });
+  });
+})();
+</script>
+</body>
+</html>

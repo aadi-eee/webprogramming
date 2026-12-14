@@ -1,0 +1,80 @@
+[
+  {
+    "id": "post-1",
+    "title": "ROMANCE : UNTOLD — Why 'XO (Only If You Say Yes)' Hits Different",
+    "era": "ROMANCE : UNTOLD",
+    "tag": "Album Review",
+    "member": "All Members",
+    "author": "Aaditi",
+    "createdAt": "2026-12-08",
+    "mood": "sweet & dreamy",
+    "coverTone": "sage",
+    "coverImage": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/b3/43/9bb34374-15bd-d2ff-2397-6173b929518f/198704025143_Cover.jpg/600x600bb.jpg",
+    "summary": "Trading the dark vampire lore for warm synth-pop grooves while keeping ENHYPEN's unmistakable harmonies and sharp choreography.",
+    "content": "ROMANCE : UNTOLD feels like flipping to a bright new chapter in the same storybook. 'XO (Only If You Say Yes)' leans into retro-tinged synth-pop and falsetto hooks, especially in Heeseung and Sunoo's chorus lines.\n\nMeanwhile, B-sides like 'Moonstruck' and 'Brought The Heat Back' remind you they still own moody basslines and high-energy performance stages. Favorite detail: the way Jay and Jake carry the bridge right before the final key lift.",
+    "likes": 24,
+    "comments": [
+      {
+        "id": "c-1",
+        "author": "Engene07",
+        "text": "Moonstruck is easily my most replayed track of the year!",
+        "createdAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "post-2",
+    "title": "Decoding the DARK BLOOD Vampire Lore & Concept Trailers",
+    "era": "DARK BLOOD",
+    "tag": "Lore & Theories",
+    "member": "Sunghoon & Ni-ki",
+    "author": "Aaditi",
+    "createdAt": "2026-12-10",
+    "mood": "cinematic",
+    "coverTone": "espresso",
+    "coverImage": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/1c/89/10/1c891026-08a1-bbcd-e18e-b5acfe0bd2c7/196922402876_Cover.jpg/600x600bb.jpg",
+    "summary": "Notes on the crimson motifs, castle choreography in 'Bite Me', and how the Dark Moon webtoon ties back to their debut MV.",
+    "content": "Every time I rewatch the DARK BLOOD concept trailer, I catch another parallel to Border: Day One. From the chandelier silhouettes to Sunghoon's opening narration and Ni-ki's center break in 'Bite Me', the whole era treats music videos like short films.\n\nEven the minimalism of the chorus — just that stark bassline and paired choreography — made the comeback unforgettable.",
+    "likes": 31,
+    "comments": [
+      {
+        "id": "c-2",
+        "author": "VampArchive",
+        "text": "The transition from Fate into Bite Me on tour gave me chills.",
+        "createdAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "post-3",
+    "title": "FATE PLUS Concert Diary: Best Live Vocals & Ment Moments",
+    "era": "FATE PLUS Tour",
+    "tag": "Concert Notes",
+    "member": "Jungwon & Jay",
+    "author": "Aaditi",
+    "createdAt": "2026-12-12",
+    "mood": "energetic",
+    "coverTone": "cream",
+    "coverImage": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/41/28/1f/41281f48-8dc9-45aa-bc47-1ffaf7eb913a/192641819957_Cover.jpg/600x600bb.jpg",
+    "summary": "From Jungwon's steady leader ments to Jay's live guitar energy and the crowd chanting 'Go Big or Go Home' during encore.",
+    "content": "Nothing compares to hearing 'Drunk-Dazed' and 'Go Big or Go Home' in an arena full of Engene lightsticks. Jungwon kept checking in on every section of the crowd between songs, and Jake's English ment had everyone laughing.\n\nEncore highlight: 'Orange Flower' followed by an acoustic-style singalong before the confetti cannon dropped.",
+    "likes": 19,
+    "comments": []
+  },
+  {
+    "id": "post-4",
+    "title": "Member Spotlight: Why Heeseung & Sunoo's Vocal Contrast Works",
+    "era": "ORANGE BLOOD",
+    "tag": "Members",
+    "member": "Heeseung & Sunoo",
+    "author": "Aaditi",
+    "createdAt": "2026-12-13",
+    "mood": "warm",
+    "coverTone": "butter",
+    "coverImage": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/39/48/3a/39483a7b-71a2-67b2-993d-081d4da36877/196922723216_Cover.jpg/600x600bb.jpg",
+    "summary": "Breaking down how Heeseung's R&B runs and Sunoo's bright, expressive tone balance ENHYPEN's bridges.",
+    "content": "One of the secret weapons in ENHYPEN's discography is vocal contrast. Heeseung brings an effortless R&B texture and ad-libs on top of the mix, while Sunoo cuts right through with crystal-clear tone and emotional phrasing—especially on 'Sweet Venom' and 'Still Monster'.\n\nPut Jake's warm mid-range and Jungwon's distinct timbre alongside them and every chorus feels instantly recognizable.",
+    "likes": 27,
+    "comments": []
+  }
+]

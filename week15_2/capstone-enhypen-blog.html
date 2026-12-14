@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capstone · ENHYPEN Digital Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+  <nav class="topbar" aria-label="Page navigation">
+    <div class="topbar-links">
+      <a class="btn pill" href="week15_2.html">← Back to Week 15_2</a>
+      <a class="btn pill" href="https://aadi-eee.github.io/webprogramming/">All weeks</a>
+      <a class="btn pill" href="capstone-portfolio.html">Portfolio Write-up</a>
+      <a class="btn pill" href="https://aadi-eee.github.io/react-portfolio/#/" target="_blank" rel="noopener noreferrer">My Portfolio ↗</a>
+    </div>
+    <a class="btn" href="enhypen-blog/client/dist/index.html">Open ENHYPEN Blog ↗</a>
+  </nav>
+
+  <header class="hero">
+    <span class="badge">Week 15 · Capstone Project (Simple Blog)</span>
+    <h1>ENHYPEN <em>Digital Journal</em></h1>
+    <p class="lead">A multi-page editorial blog about ENHYPEN: React + Vite frontend with an espresso-and-sage planner palette, official album covers, live Wikipedia &amp; iTunes <code>fetch()</code> updates, and an Express REST API backed by persistent <code>posts.json</code> file storage.</p>
+  </header>
+
+  <section class="block">
+    <h2>Live App &amp; Architecture</h2>
+    <div class="panel">
+      <div class="flow">
+        <div class="flow-box">
+          <span class="eyebrow">1 · React + Vite</span>
+          <h3>Multi-Page Blog + Live Fetch</h3>
+          <p>Dedicated views for Stories, Article Reader, Live Releases (30s iTunes previews + Wikipedia), Write/Edit, and About.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→<br>fetch() JSON</div>
+        <div class="flow-box">
+          <span class="eyebrow">2 · Express API</span>
+          <h3>REST Endpoints</h3>
+          <p><code>server.js</code> validates fields, logs requests, serves the React build, and exposes <code>/api/posts</code> routes on port <code>3001</code>.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→<br>fs read/write</div>
+        <div class="flow-box">
+          <span class="eyebrow">3 · File Storage</span>
+          <h3>data/posts.json</h3>
+          <p>Every new post, edit, like, and comment is written directly to <code>posts.json</code> so entries survive server restarts.</p>
+        </div>
+      </div>
+
+      <div class="demo" style="margin:18px 0 0">
+        <p class="demo-title">Where to find Demo Controls</p>
+        <p style="margin:0 0 10px">Want to restore the 4 starter ENHYPEN stories after testing create, edit, or delete? Open the <strong>About</strong> tab in the blog navbar and scroll to <strong>Demo Controls → Reset starter stories</strong> (calls <code>POST /api/posts/reset</code>).</p>
+        <div class="row">
+          <a class="btn" href="enhypen-blog/client/dist/index.html">Open ENHYPEN Blog ↗</a>
+          <a class="btn pill" href="enhypen-blog/client/dist/index.html#/about">Open About &amp; Demo Controls ↗</a>
+          <a class="btn pill" href="enhypen-blog/client/dist/index.html#/releases">Open Live Releases ↗</a>
+          <a class="btn pill" href="enhypen-blog/server/server.js">See server.js ↗</a>
+          <a class="btn pill" href="enhypen-blog/server/data/posts.json">See posts.json ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Pages in the Blog</h2>
+    <div class="tasks">
+      <section class="task">
+        <h3>Stories &amp; Reader</h3>
+        <p>Browse the featured story and album-cover grid, filter by category, or search. Click any card to open its full reader page with likes, <strong>Edit / Delete</strong>, and <strong>Engene Comments</strong>.</p>
+      </section>
+      <section class="task">
+        <h3>Live Releases &amp; Write</h3>
+        <p><strong>Live Releases</strong> fetches ENHYPEN's Wikipedia summary and iTunes tracks with 30s audio previews. Click <strong>+ Write review</strong> on any track to open the editor pre-filled with its album cover.</p>
+      </section>
+      <section class="task">
+        <h3>About &amp; Demo Controls</h3>
+        <p>Holds the planner keepsakes, journal stats, live storage mode indicator, and the <strong>Demo Controls (Reset starter stories)</strong> button.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>API Endpoints</h2>
+    <div class="panel">
+      <div class="table-wrap">
+        <table class="route-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Endpoint</th>
+              <th>What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="method-pill">GET</span></td>
+              <td><code>/api/posts</code></td>
+              <td>List all ENHYPEN blog posts (supports <code>?tag=</code>, <code>?era=</code>, and <code>?q=</code> search)</td>
+            </tr>
+            <tr>
+              <td><span class="method-pill">GET</span></td>
+              <td><code>/api/posts/:id</code></td>
+              <td>Fetch one post with its comments</td>
+            </tr>
+            <tr>
+              <td><span class="method-pill">POST</span></td>
+              <td><code>/api/posts</code></td>
+              <td>Create a new entry (validates <code>title</code> and <code>content</code>) and save to <code>posts.json</code></td>
+            </tr>
+            <tr>
+              <td><span class="method-pill">PATCH</span></td>
+              <td><code>/api/posts/:id</code></td>
+              <td>Edit an existing entry and persist changes to <code>posts.json</code></td>
+            </tr>
+            <tr>
+              <td><span class="method-pill">DELETE</span></td>
+              <td><code>/api/posts/:id</code></td>
+              <td>Remove an entry from <code>posts.json</code></td>
+            </tr>
+            <tr>
+              <td><span class="method-pill">POST</span></td>
+              <td><code>/api/posts/:id/like</code> &amp; <code>/comments</code></td>
+              <td>Add likes or Engene comments and persist them to <code>posts.json</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Run Locally</h2>
+    <div class="panel">
+      <p>Start the Express server (which also serves the built React app at <code>http://localhost:3001</code>):</p>
+<pre><code>cd enhypen-blog/server
+npm install
+npm start</code></pre>
+      <p style="margin-bottom:0">When opened without the server running (like on GitHub Pages), the React app falls back cleanly to seeded <code>localStorage</code> so every feature still works interactively.</p>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

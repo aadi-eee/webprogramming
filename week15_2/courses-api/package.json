@@ -1,0 +1,12 @@
+{
+  "name": "courses-api",
+  "version": "1.0.0",
+  "description": "Courses REST API for Gachon University (Express.js)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

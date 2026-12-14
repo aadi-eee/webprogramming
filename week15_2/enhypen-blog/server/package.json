@@ -1,0 +1,12 @@
+{
+  "name": "enhypen-blog-server",
+  "version": "1.0.0",
+  "description": "Express REST API with JSON file storage for the ENHYPEN Blog Capstone",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

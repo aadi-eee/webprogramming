@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Week 15_2 · Express.js</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+  <nav class="topbar" aria-label="Page navigation">
+    <div class="topbar-links">
+      <a class="btn pill" href="https://aadi-eee.github.io/webprogramming/">← All weeks</a>
+      <a class="btn" href="courses-api.html">Courses API ↗</a>
+      <a class="btn" href="capstone-enhypen-blog.html">ENHYPEN Blog ↗</a>
+      <a class="btn" href="capstone-portfolio.html">Portfolio Write-up ↗</a>
+    </div>
+    <a class="btn pill" href="https://aadi-eee.github.io/react-portfolio/#/" target="_blank" rel="noopener noreferrer">Live Portfolio ↗</a>
+  </nav>
+
+  <header class="hero">
+    <span class="badge">Week 15_2</span>
+    <h1>Express <em>.js</em></h1>
+    <p class="lead">Building web servers and REST APIs with Express: middleware flow, route handlers, request data parsing, and a live Gachon Courses API you can test right in the browser.</p>
+  </header>
+
+  <section class="block">
+    <h2>Tasks</h2>
+    <div class="tasks">
+      <section class="task">
+        <h3>Practice challenge <span class="tag">REST API</span></h3>
+        <p>Courses REST API for Gachon University with all five CRUD routes and an interactive browser workbench.</p>
+        <ul>
+          <li><code>GET /api/courses</code> with optional <code>?dept=CS</code> filter</li>
+          <li><code>GET /api/courses/:code</code> single course lookup</li>
+          <li><code>POST /api/courses</code> with required field validation</li>
+          <li><code>PATCH /api/courses/:code</code> partial updates</li>
+          <li><code>DELETE /api/courses/:code</code> removal by code</li>
+        </ul>
+        <div class="row">
+          <a class="btn" href="courses-api.html">Open Courses API ↗</a>
+          <a class="btn pill" href="#challenge">See challenge ↓</a>
+        </div>
+      </section>
+
+      <section class="task">
+        <h3>Practice exercises 1–4</h3>
+        <p>Four short questions on <code>next()</code>, route validation, <code>req.params</code> / <code>req.query</code> / <code>req.body</code>, and middleware order — each with a live interactive simulator and answer.</p>
+        <div class="row">
+          <a class="btn pill" href="#exercises">Jump to exercises ↓</a>
+        </div>
+      </section>
+
+      <section class="task">
+        <h3>Capstone · ENHYPEN Blog <span class="tag">Simple Blog</span></h3>
+        <p>Multi-page React + Vite editorial blog about ENHYPEN with official album covers, live Wikipedia/iTunes <code>fetch()</code> updates, and an Express API with <code>posts.json</code> storage.</p>
+        <div class="row">
+          <a class="btn" href="enhypen-blog/client/dist/index.html">Open Blog ↗</a>
+          <a class="btn pill" href="capstone-enhypen-blog.html">Capstone details ↗</a>
+        </div>
+      </section>
+
+      <section class="task">
+        <h3>React Portfolio <span class="tag">a tiny room</span></h3>
+        <p>Multi-page React Router SPA with <code>HashRouter</code>, light/dark theme persistence, filtered projects, a Node.js lab page, and a Contact form.</p>
+        <div class="row">
+          <a class="btn" href="https://aadi-eee.github.io/react-portfolio/#/" target="_blank" rel="noopener noreferrer">Open Portfolio ↗</a>
+          <a class="btn pill" href="capstone-portfolio.html">See how it works ↗</a>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 id="exercises">Practice exercises</h2>
+
+    <article class="ex">
+      <p class="ex-label">Exercise 1</p>
+      <p class="q">What happens if you forget to call <code>next()</code> in a middleware function?</p>
+      <p class="eg"><strong>Example:</strong> a logging middleware that prints the request method and URL, then forgets <code>next()</code>, leaves every incoming request hanging.</p>
+      <div class="demo">
+        <p class="demo-title">Interactive demo</p>
+        <div class="row">
+          <button type="button" class="btn pill" data-ex1="with">Run with next()</button>
+          <button type="button" class="btn pill" data-ex1="without">Forget next()</button>
+        </div>
+        <div class="out" id="out1" aria-live="polite">Pick a mode to trace how Express handles the request.</div>
+      </div>
+      <details>
+        <summary>Show answer</summary>
+        <div class="answer">
+          <p>The request hangs. Express passes control through the middleware chain only when <code>next()</code> is called (or when a response is sent with <code>res.send()</code> / <code>res.json()</code>). If neither happens, the route handler never runs and the client waits until the connection times out.</p>
+<pre><code>app.use((req, res, next) =&gt; {
+  console.log(req.method, req.url);
+  next(); // hands control to the next middleware or route
+});</code></pre>
+        </div>
+      </details>
+    </article>
+
+    <article class="ex">
+      <p class="ex-label">Exercise 2</p>
+      <p class="q">Write an Express route that creates a new user. Return <code>400</code> if <code>name</code> or <code>email</code> is missing, otherwise <code>201</code> with the new user object.</p>
+      <p class="eg"><strong>Example:</strong> <code>{"name":"Ana"}</code> returns <code>400</code>; <code>{"name":"Ana","email":"ana@gachon.ac.kr"}</code> returns <code>201</code>.</p>
+      <div class="demo">
+        <p class="demo-title">Interactive demo · POST /users</p>
+        <div class="field-grid">
+          <div class="field">
+            <label for="u-name">name</label>
+            <input class="input" id="u-name" type="text" value="Ana" placeholder="e.g. Ana">
+          </div>
+          <div class="field">
+            <label for="u-email">email</label>
+            <input class="input" id="u-email" type="text" value="ana@gachon.ac.kr" placeholder="e.g. ana@gachon.ac.kr">
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn sm" id="btn-user-send">Send POST /users</button>
+          <button type="button" class="btn pill sm" id="btn-user-missing">Test missing email</button>
+          <button type="button" class="btn pill sm" id="btn-user-fill">Fill valid user</button>
+        </div>
+        <div class="out" id="out2" aria-live="polite">Submit the form to see the status code and JSON response.</div>
+      </div>
+      <details>
+        <summary>Show answer</summary>
+        <div class="answer">
+<pre><code>app.use(express.json());
+
+const users = [];
+
+app.post('/users', (req, res) =&gt; {
+  const { name, email } = req.body || {};
+
+  if (!name || !email) {
+    return res.status(400).json({ error: 'name and email are required' });
+  }
+
+  const newUser = { id: users.length + 1, name, email };
+  users.push(newUser);
+  res.status(201).json(newUser);
+});</code></pre>
+        </div>
+      </details>
+    </article>
+
+    <article class="ex">
+      <p class="ex-label">Exercise 3</p>
+      <p class="q">What is the difference between <code>req.params</code>, <code>req.query</code>, and <code>req.body</code>?</p>
+      <p class="eg"><strong>Example:</strong> in <code>GET /users/5?role=admin</code>, <code>req.params.id</code> is <code>"5"</code> and <code>req.query.role</code> is <code>"admin"</code>.</p>
+      <div class="demo">
+        <p class="demo-title">Interactive demo · Inspect request parts</p>
+        <div class="row">
+          <button type="button" class="btn pill" data-ex3="get">GET /users/5?role=admin</button>
+          <button type="button" class="btn pill" data-ex3="filter">GET /api/courses?dept=CS&amp;credits=3</button>
+          <button type="button" class="btn pill" data-ex3="patch">PATCH /api/courses/CS101 + JSON</button>
+        </div>
+        <div class="out" id="out3" aria-live="polite">Choose a request to inspect how Express populates req.params, req.query, and req.body.</div>
+      </div>
+      <details>
+        <summary>Show answer</summary>
+        <div class="answer">
+          <p><code>req.params</code> contains named route parameters captured from the URL path (like <code>:id</code> in <code>/users/:id</code> or <code>:code</code> in <code>/api/courses/:code</code>).</p>
+          <p><code>req.query</code> contains key-value pairs from the query string after <code>?</code> (like <code>?dept=CS</code>).</p>
+          <p><code>req.body</code> contains the payload sent in the HTTP request body (typically with <code>POST</code>, <code>PUT</code>, or <code>PATCH</code>), parsed by middleware such as <code>express.json()</code>.</p>
+<pre><code>// Route: app.patch('/api/courses/:code', ...)
+// Request: PATCH /api/courses/CS101?notify=true
+// Body: { "credits": 4 }
+
+req.params.code   // "CS101"
+req.query.notify  // "true"
+req.body.credits  // 4</code></pre>
+        </div>
+      </details>
+    </article>
+
+    <article class="ex">
+      <p class="ex-label">Exercise 4</p>
+      <p class="q">Why is the order of <code>app.use(express.json())</code> important?</p>
+      <p class="eg"><strong>Example:</strong> registering a <code>POST</code> route before <code>app.use(express.json())</code> leaves <code>req.body</code> as <code>undefined</code>.</p>
+      <div class="demo">
+        <p class="demo-title">Interactive demo · Middleware stack order</p>
+        <div class="row">
+          <button type="button" class="btn pill" data-ex4="correct">Parser first → Route second</button>
+          <button type="button" class="btn pill" data-ex4="wrong">Route first → Parser second</button>
+        </div>
+        <div class="out" id="out4" aria-live="polite">Test both orders to see what req.body contains inside the route.</div>
+      </div>
+      <details>
+        <summary>Show answer</summary>
+        <div class="answer">
+          <p>Express executes middleware and routes in the exact order they are registered. <code>express.json()</code> reads the raw request stream and attaches the parsed object to <code>req.body</code>. If a route is defined above it, that route runs before the parser has executed, so <code>req.body</code> is <code>undefined</code>.</p>
+<pre><code>app.use(express.json()); // register parser first
+
+app.post('/api/courses', (req, res) =&gt; {
+  console.log(req.body); // parsed JSON object
+  res.status(201).json(req.body);
+});</code></pre>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <section class="block" id="challenge">
+    <h2>Practice challenge · Courses REST API</h2>
+    <div class="panel">
+      <p>The Gachon University Courses REST API implements five endpoints backed by Express in <a href="courses-api/server.js"><code>courses-api/server.js</code></a>, plus an interactive browser workbench so you can inspect and test every endpoint visually.</p>
+
+      <div class="table-wrap">
+        <table class="route-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Endpoint</th>
+              <th>Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="method-pill">GET</span></td>
+              <td><code>/api/courses</code></td>
+              <td>Return all courses, or filter with <code>?dept=CS</code></td>
+            </tr>
+            <tr>
+              <td><span class="method-pill">GET</span></td>
+              <td><code>/api/courses/:code</code></td>
+              <td>Return a single course by code (<code>404</code> if missing)</td>
+            </tr>
+            <tr>
+              <td><span class="method-pill">POST</span></td>
+              <td><code>/api/courses</code></td>
+              <td>Create a course; requires <code>code</code>, <code>name</code>, <code>credits</code> (<code>400</code> / <code>409</code> / <code>201</code>)</td>
+            </tr>
+            <tr>
+              <td><span class="method-pill">PATCH</span></td>
+              <td><code>/api/courses/:code</code></td>
+              <td>Update fields on an existing course (<code>code</code> stays fixed)</td>
+            </tr>
+            <tr>
+              <td><span class="method-pill">DELETE</span></td>
+              <td><code>/api/courses/:code</code></td>
+              <td>Remove a course by code and return the deleted record</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+<pre><code>// Sample course object
+{
+  "code": "CS101",
+  "name": "Introduction to Computer Science",
+  "credits": 3,
+  "dept": "CS",
+  "instructor": "Dr. Toshpulatov"
+}</code></pre>
+
+      <p>To run the real Express server locally: open <code>courses-api/</code>, run <code>npm install</code> and <code>npm start</code>, then visit <code>http://localhost:3000</code>. The interactive page works both against your local server and offline in the browser.</p>
+
+      <div class="row">
+        <a class="btn" href="courses-api.html">Open Interactive Courses API ↗</a>
+        <a class="btn pill" href="courses-api/server.js">View server.js ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// Exercise 1 simulator
+document.querySelectorAll('[data-ex1]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const out = document.getElementById('out1');
+    const mode = btn.dataset.ex1;
+    if (mode === 'with') {
+      out.className = 'out ok';
+      out.textContent =
+        '1. [Middleware] GET /api/courses\n' +
+        '2. next() called -> passing control to route handler\n' +
+        '3. [Route] app.get("/api/courses") ran\n' +
+        '4. HTTP 200 OK · [{"code":"CS101", ...}]';
+    } else {
+      out.className = 'out err';
+      out.textContent =
+        '1. [Middleware] GET /api/courses\n' +
+        '2. next() was NOT called and no response was sent\n' +
+        '3. [Route] Never reached\n' +
+        '4. Client hangs waiting... (connection timed out)';
+    }
+  });
+});
+
+// Exercise 2 simulator
+const demoUsers = [];
+function runPostUser() {
+  const name = document.getElementById('u-name').value.trim();
+  const email = document.getElementById('u-email').value.trim();
+  const out = document.getElementById('out2');
+  if (!name || !email) {
+    out.className = 'out err';
+    out.textContent =
+      'HTTP 400 Bad Request\n' +
+      JSON.stringify({ error: 'name and email are required' }, null, 2);
+    return;
+  }
+  const user = { id: demoUsers.length + 1, name, email };
+  demoUsers.push(user);
+  out.className = 'out ok';
+  out.textContent =
+    'HTTP 201 Created\n' +
+    JSON.stringify(user, null, 2);
+}
+document.getElementById('btn-user-send').addEventListener('click', runPostUser);
+document.getElementById('btn-user-missing').addEventListener('click', () => {
+  document.getElementById('u-name').value = 'Ana';
+  document.getElementById('u-email').value = '';
+  runPostUser();
+});
+document.getElementById('btn-user-fill').addEventListener('click', () => {
+  document.getElementById('u-name').value = 'Ana';
+  document.getElementById('u-email').value = 'ana@gachon.ac.kr';
+  runPostUser();
+});
+
+// Exercise 3 inspector
+const ex3Samples = {
+  get: {
+    line: 'GET /users/5?role=admin   (route: /users/:id)',
+    params: { id: '5' },
+    query: { role: 'admin' },
+    body: undefined
+  },
+  filter: {
+    line: 'GET /api/courses?dept=CS&credits=3   (route: /api/courses)',
+    params: {},
+    query: { dept: 'CS', credits: '3' },
+    body: undefined
+  },
+  patch: {
+    line: 'PATCH /api/courses/CS101?notify=true   (route: /api/courses/:code)',
+    params: { code: 'CS101' },
+    query: { notify: 'true' },
+    body: { credits: 4, instructor: 'Dr. Kim' }
+  }
+};
+document.querySelectorAll('[data-ex3]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const s = ex3Samples[btn.dataset.ex3];
+    const out = document.getElementById('out3');
+    out.className = 'out';
+    out.textContent =
+      s.line + '\n\n' +
+      'req.params -> ' + JSON.stringify(s.params) + '\n' +
+      'req.query  -> ' + JSON.stringify(s.query) + '\n' +
+      'req.body   -> ' + (s.body === undefined ? 'undefined (no body sent)' : JSON.stringify(s.body));
+  });
+});
+
+// Exercise 4 middleware order simulator
+document.querySelectorAll('[data-ex4]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const out = document.getElementById('out4');
+    if (btn.dataset.ex4 === 'correct') {
+      out.className = 'out ok';
+      out.textContent =
+        'Order: 1) app.use(express.json())  ->  2) app.post("/users", ...)\n\n' +
+        'Step 1: express.json() parses raw JSON stream into req.body\n' +
+        'Step 2: Route reads req.body -> { "name": "Ana" }\n' +
+        'Result: HTTP 201 Created';
+    } else {
+      out.className = 'out err';
+      out.textContent =
+        'Order: 1) app.post("/users", ...)  ->  2) app.use(express.json())\n\n' +
+        'Step 1: Route runs BEFORE express.json()!\n' +
+        '        req.body is undefined -> const { name } = req.body throws TypeError\n' +
+        'Result: HTTP 500 Internal Server Error';
+    }
+  });
+});
+</script>
+</body>
+</html>
